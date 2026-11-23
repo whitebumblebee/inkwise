@@ -1,0 +1,22 @@
+{
+  "name": "@inkwise/sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "node ../../scripts/build-node-service.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hocuspocus/server": "4.9.0",
+    "@inkwise/core": "workspace:*",
+    "@sentry/node": "11.17.0",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

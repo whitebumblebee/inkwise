@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard gcloud to the Inkwise account and project",
+      "trigger": "PreToolUse",
+      "description": "Blocks (exit 2) any shell command calling gcloud, gsutil, bq or a deploy script unless CLOUDSDK_CONFIG is $HOME/.config/gcloud-inkwise and that config's account and project match INKWISE_GCP_ACCOUNT / INKWISE_GCP_PROJECT in .env.example.",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/guard-gcloud.sh"
+      },
+      "timeout": 20
+    }
+  ]
+}

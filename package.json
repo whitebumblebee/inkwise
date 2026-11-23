@@ -1,0 +1,38 @@
+{
+  "name": "inkwise",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "gate": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm e2e",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:rubric": "vitest run packages/core/src/rubric prompts",
+    "test:help": "vitest run packages/core/src/help",
+    "build": "pnpm -r build",
+    "e2e": "pnpm --filter @inkwise/web e2e",
+    "eval": "tsx evals/src/cli.ts",
+    "db:generate": "pnpm --filter @inkwise/db generate",
+    "db:migrate": "pnpm --filter @inkwise/db migrate",
+    "db:docs": "pnpm --filter @inkwise/db docs",
+    "seed": "pnpm --filter @inkwise/db seed",
+    "prompts:lock": "tsx packages/ai/src/prompts/lock-cli.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.19.2",
+    "eslint": "9.39.5",
+    "fast-check": "4.11.0",
+    "globals": "16.4.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.1",
+    "esbuild": "0.28.2",
+    "eslint-config-next": "16.4.6"
+  }
+}

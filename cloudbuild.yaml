@@ -1,0 +1,33 @@
+# Builds and pushes the Inkwise images to Artifact Registry (asia-southeast1).
+# Started by scripts/deploy-staging.sh (`gcloud builds submit`), which then deploys.
+# Images: web, sync, jobs (Cloud Run services) and migrate (Cloud Run Job).
+substitutions:
+  _REGION: asia-southeast1
+  _REPO: inkwise
+  _TAG: manual
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s
+steps:
+  - id: web
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "infra/docker/web.Dockerfile", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}", "."]
+    waitFor: ["-"]
+  - id: sync
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "infra/docker/sync.Dockerfile", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/sync:${_TAG}", "."]
+    waitFor: ["-"]
+  - id: jobs
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "infra/docker/jobs.Dockerfile", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/jobs:${_TAG}", "."]
+    waitFor: ["-"]
+  - id: migrate
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "infra/docker/migrate.Dockerfile", "-t", "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/migrate:${_TAG}", "."]
+    waitFor: ["-"]
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/sync:${_TAG}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/jobs:${_TAG}
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/migrate:${_TAG}

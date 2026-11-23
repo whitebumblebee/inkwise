@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Help-level property tests on save",
+      "trigger": "PostFileSave",
+      "description": "When Kiro saves a file under packages/core/src/help/, runs the help-level state machine unit and property tests (pnpm test:help).",
+      "matcher": "packages/core/src/help/",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/run-on-save.sh test:help"
+      },
+      "timeout": 120
+    }
+  ]
+}

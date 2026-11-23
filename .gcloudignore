@@ -1,0 +1,12 @@
+# Uploaded to Cloud Build: source only.
+.git
+**/node_modules
+**/.next
+**/dist
+**/e2e/.results
+docs_internal
+docs/design/screens
+evals/.cache
+evals/private
+.kiro
+#!include:.dockerignore

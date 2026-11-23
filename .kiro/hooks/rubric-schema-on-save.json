@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rubric schema test on save",
+      "trigger": "PostFileSave",
+      "description": "When Kiro saves a file under rubric/ or prompts/, runs the rubric and prompt schema tests (pnpm test:rubric). A failure is sent back to the agent.",
+      "matcher": "(^|/)(rubric|prompts)/",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/run-on-save.sh test:rubric"
+      },
+      "timeout": 90
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@inkwise/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@inkwise/ai": "workspace:*",
+    "@inkwise/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,132 @@
+/* Inkwise design tokens: the single source of truth for colour, type, space, radius and motion.
+   Light theme is the default; dark applies with [data-theme="dark"] or the OS preference.
+   Fonts: Fraunces (display), Literata (reading/editor), DM Sans (UI). Self-host them with next/font. */
+
+:root {
+  /* Surfaces */
+  --ink-paper: #FBF6EC;        /* app background, landing */
+  --ink-paper-editor: #F6F0E4; /* background behind the editor sheet */
+  --ink-sheet: #FFFFFF;        /* editor page, cards */
+  --ink-sheet-warm: #FFFDF8;   /* header bars, chips */
+  --ink-sand: #F3EADB;         /* tags, assistant bubbles, privacy band */
+  --ink-sand-strong: #F0E7D8;  /* segmented control track, selected nav */
+  --ink-lesson: #F7F2E8;       /* "The rule" box inside a suggestion */
+  --ink-line: #E8DFD0;         /* borders */
+  --ink-line-strong: #E2D6C3;  /* control borders */
+
+  /* Text */
+  --ink-text: #1F1B16;
+  --ink-text-body: #3D352D;
+  --ink-text-soft: #5B5249;
+  --ink-text-muted: #6B5F52;   /* smallest labels; still 4.5:1 on paper */
+
+  /* Accent: the red pen. One primary action per screen. */
+  --ink-accent: #B8322A;
+  --ink-accent-hover: #8E231D;
+  --ink-on-accent: #FFFFFF;
+  --ink-focus: #1F5BB8;        /* focus ring, 3px, offset 2px */
+
+  /* Status */
+  --ink-ok: #3F7A2C;      --ink-ok-bg: #E7F1E4;      --ink-ok-text: #2F5A22;
+  --ink-warn: #A04A00;    --ink-warn-bg: #FBEBDD;    --ink-warn-text: #7A3800;
+
+  /* Suggestion categories: colour + underline style (never colour alone) */
+  --cat-idea: #6B3FA0;          --cat-idea-bg: #F4EEF9;          /* dotted 2.5px */
+  --cat-specificity: #0F6E6E;   --cat-specificity-bg: #E3F1EF;   /* dashed 2px */
+  --cat-repetition: #A04A00;    --cat-repetition-bg: #FBF0E6;    /* double 1.5px */
+  --cat-reader: #1F5BB8;        --cat-reader-bg: #E8EFFA;        /* solid 2px */
+  --cat-readability: #4D6B12;   --cat-readability-bg: #EEF3DF;   /* highlight + 1px solid */
+  --cat-correctness: #A21C5A;   --cat-correctness-bg: #F7E4EE;   /* wavy 1.5px */
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-reading: "Literata", Georgia, serif;
+  --font-ui: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display-xl: clamp(44px, 7vw, 92px); /* hero */
+  --text-display-l: 64px;
+  --text-display-m: 48px;  /* section titles */
+  --text-display-s: 32px;
+  --text-title: 22px;      /* suggestion title, card titles */
+  --text-editor: 20px;     /* line-height 1.8, max 68ch */
+  --text-editor-phone: 18px; /* line-height 1.75 */
+  --text-ui-l: 17px;
+  --text-ui: 15px;
+  --text-ui-s: 13px;       /* overline labels: 600, uppercase, 0.06–0.1em tracking */
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --tracking-display: -0.02em;
+
+  /* Space: 4px base */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* Radius */
+  --radius-page: 6px;     /* the editor sheet */
+  --radius-control: 10px; /* buttons, inputs */
+  --radius-card: 16px;    /* suggestion cards, panels */
+  --radius-sheet: 22px;   /* mobile bottom sheet */
+  --radius-pill: 999px;   /* chips, mode switch, badges */
+
+  /* Elevation */
+  --shadow-card: 0 14px 36px -24px rgba(60, 40, 20, 0.35);
+  --shadow-sheet: 0 -12px 40px -12px rgba(60, 40, 20, 0.30);
+  --shadow-page: 0 1px 0 #EDE4D5, 0 20px 50px -36px rgba(60, 40, 20, 0.35);
+
+  /* Motion: quiet. Never animate in the sentence the cursor is in. */
+  --motion-underline: 240ms cubic-bezier(0.2, 0.7, 0.2, 1); /* draws left to right */
+  --motion-card: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);      /* fade + 4px rise */
+  --motion-help-fade: 600ms ease;                            /* cross-fade between help levels */
+
+  /* Touch */
+  --hit-min: 44px;
+}
+
+[data-theme="dark"] {
+  --ink-paper: #17140F;
+  --ink-paper-editor: #17140F;
+  --ink-sheet: #211D17;
+  --ink-sheet-warm: #1C1813;
+  --ink-sand: #2C2620;
+  --ink-sand-strong: #2C2620;
+  --ink-lesson: #2A251E;
+  --ink-line: #3A342B;
+  --ink-line-strong: #4A4237;
+  --ink-text: #F2EADC;
+  --ink-text-body: #E2D8C8;
+  --ink-text-soft: #B8AD9C;
+  --ink-text-muted: #B8AD9C;
+  --ink-accent: #F07A6E;
+  --ink-accent-hover: #F59A90;
+  --ink-on-accent: #1F1B16;
+  --ink-focus: #8DB4F5;
+  --ink-ok: #8FC57A;   --ink-ok-bg: #22301C;   --ink-ok-text: #B7DCA8;
+  --ink-warn: #F5A55C; --ink-warn-bg: #3A2614; --ink-warn-text: #F5C08F;
+  --cat-idea: #C4A3F0;        --cat-idea-bg: #2E2540;
+  --cat-specificity: #5FD1C8; --cat-specificity-bg: #173331;
+  --cat-repetition: #F5A55C;  --cat-repetition-bg: #3A2614;
+  --cat-reader: #8DB4F5;      --cat-reader-bg: #1B2740;
+  --cat-readability: #B5D46A; --cat-readability-bg: #2F3A1C;
+  --cat-correctness: #F08AB8; --cat-correctness-bg: #3D1B2C;
+  --shadow-card: 0 14px 36px -24px rgba(0, 0, 0, 0.7);
+  --shadow-sheet: 0 -12px 40px -12px rgba(0, 0, 0, 0.6);
+  --shadow-page: 0 0 0 1px #3A342B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-underline: 0ms; --motion-card: 0ms; --motion-help-fade: 0ms; }
+}
+
+/* Suggestion underlines, one class per category */
+.sg { text-underline-offset: 6px; text-decoration-line: underline; transition: text-decoration-color var(--motion-underline); }
+.sg-idea        { text-decoration-style: dotted; text-decoration-thickness: 2.5px; text-decoration-color: var(--cat-idea); }
+.sg-specificity { text-decoration-style: dashed; text-decoration-thickness: 2px;   text-decoration-color: var(--cat-specificity); }
+.sg-repetition  { text-decoration-style: double; text-decoration-thickness: 1.5px; text-decoration-color: var(--cat-repetition); }
+.sg-reader      { text-decoration-style: solid;  text-decoration-thickness: 2px;   text-decoration-color: var(--cat-reader); }
+.sg-readability { text-decoration-style: solid;  text-decoration-thickness: 1px;   text-decoration-color: var(--cat-readability); background: var(--cat-readability-bg); }
+.sg-correctness { text-decoration-style: wavy;   text-decoration-thickness: 1.5px; text-decoration-color: var(--cat-correctness); }
+.sg[aria-current="true"] { background: var(--sg-active-bg, var(--ink-sand)); border-radius: 3px; }

@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/dist
+**/e2e/.results
+.git
+.env*
+!.env.example
+.envrc
+docs_internal
+evals/.cache
+evals/private
+.kiro

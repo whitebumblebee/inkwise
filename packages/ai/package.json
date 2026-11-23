@@ -1,0 +1,20 @@
+{
+  "name": "@inkwise/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./prompts": "./src/prompts/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "echo \"@inkwise/ai is consumed as source\""
+  },
+  "dependencies": {
+    "@google/genai": "3.6.1",
+    "@inkwise/core": "workspace:*",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

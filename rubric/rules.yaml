@@ -1,0 +1,92 @@
+# The Inkwise rubric. Source of truth for every check, lesson and card.
+# Written in our own words. Rule ids are permanent: retire, never delete or reuse.
+# Session 0 seeds one rule per category so the schema test and sample eval have data;
+# spec 01 writes the full rubric (including the ESL correctness set).
+version: 1
+rules:
+  - id: one-real-idea
+    title: Say the one thing
+    category: idea
+    means: A passage should carry a point the reader can repeat back. Text that only circles a topic leaves the reader with nothing.
+    signs:
+      - The passage could be cut without the reader missing anything.
+      - It names a topic but takes no position on it.
+      - It ends on a general statement such as "it's complicated".
+    explain: This part talks around a claim without making one, so the reader can't tell what you think.
+    lesson: Ask what the reader should believe after reading this. In {quote}, that belief isn't stated yet.
+    core: true
+    examples:
+      - before: AI tools are making content better but also worse in a way, and it's complicated.
+        after: AI tools make every script sound the same.
+
+  - id: name-the-thing
+    title: Name the thing
+    category: specificity
+    means: Replace a verdict (good, great, polished) with the detail that earned it, so the reader can judge for themselves.
+    signs:
+      - Intensifiers stacked on a vague adjective ("really very good").
+      - Praise or blame with no example.
+      - Abstract nouns where a concrete one exists.
+    explain: A verdict asks the reader to trust you. A detail lets them see it.
+    lesson: A verdict asks the reader to trust you. A detail lets them judge for themselves. In your sentence, {quote} is a verdict.
+    core: true
+    examples:
+      - before: The scripts were really very good and very polished.
+        after: The scripts had perfect grammar and no jokes.
+
+  - id: say-it-once
+    title: Say it once
+    category: repetition
+    means: Each point is made once, in its strongest form. Restating it in new words adds length, not meaning.
+    signs:
+      - Two neighbouring sentences make the same claim.
+      - A sentence restates the previous one with "in other words" or a synonym.
+    explain: The reader already got this point; saying it again makes them wonder what they missed.
+    lesson: Keep the stronger of the two and cut the other. {quote} repeats a point you have already made.
+    core: true
+    examples:
+      - before: It's complicated. It's not simple.
+        after: It's complicated.
+
+  - id: write-for-the-reader
+    title: Write for the reader
+    category: reader
+    means: Start from what the reader knows and needs, not from the order things happened to the writer.
+    signs:
+      - Background the reader doesn't need comes before the point.
+      - Insider terms appear with no explanation.
+      - The passage answers a question the reader hasn't asked yet.
+    explain: This is written from your side of the page. The reader needs the point before the backstory.
+    lesson: Picture one reader and ask what they need first. {quote} makes them wait for it.
+    core: true
+    examples:
+      - before: After a long week of meetings and three rounds of review, we decided to delay the launch.
+        after: We're delaying the launch by two weeks. Review found three blocking bugs.
+
+  - id: one-idea-per-sentence
+    title: One idea per sentence
+    category: readability
+    means: A sentence the reader must hold in memory to the end costs effort. Split sentences that carry more than one idea.
+    signs:
+      - More than one "and", "but" or "which" joining separate ideas.
+      - The main verb arrives late in a long sentence.
+    explain: This sentence asks the reader to hold several ideas at once.
+    lesson: Find where one idea ends and the next begins, and put a full stop there. {quote} carries more than one idea.
+    core: false
+    examples:
+      - before: I wrote the script at 2 am and it was bad but it got more comments than my last ten videos which surprised me.
+        after: I wrote the script at 2 am, and it was bad. It still got more comments than my last ten videos.
+
+  - id: than-then
+    title: Than or then
+    category: correctness
+    means: '"Than" compares; "then" is about time or consequence.'
+    signs:
+      - '"then" after a comparative word such as more, less, better or rather.'
+    explain: A comparison needs "than". "Then" means next, or as a result.
+    lesson: After "more", "less" or "better", the word is "than". In {quote}, you're comparing.
+    core: true
+    esl: true
+    examples:
+      - before: It got more comments then my last ten videos.
+        after: It got more comments than my last ten videos.

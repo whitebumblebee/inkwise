@@ -1,0 +1,22 @@
+{
+  "name": "@inkwise/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rubric": "./src/rubric/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./help": "./src/help/index.ts",
+    "./ids": "./src/ids.ts",
+    "./crypto": "./src/crypto/index.ts",
+    "./observability": "./src/observability/sentry.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "echo \"@inkwise/core is consumed as source\""
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

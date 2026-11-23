@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.7.3"],
+      "disabled": false,
+      "autoApprove": ["resolve-library-id", "query-docs"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--headless"],
+      "disabled": false
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_MCP_PAT}",
+        "X-MCP-Readonly": "true",
+        "X-MCP-Toolsets": "repos,actions,pull_requests,issues"
+      },
+      "disabled": false
+    },
+    "neon-staging-readonly": {
+      "command": "uvx",
+      "args": ["postgres-mcp@0.3.0", "--access-mode=restricted"],
+      "env": { "DATABASE_URI": "${NEON_STAGING_READONLY_URL}" },
+      "disabled": false
+    },
+    "gcloud": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcloud-mcp@0.5.3"],
+      "env": {
+        "CLOUDSDK_CONFIG": "${HOME}/.config/gcloud-inkwise",
+        "CLOUDSDK_CORE_PROJECT": "inkwise-515517"
+      },
+      "disabled": false
+    }
+  }
+}

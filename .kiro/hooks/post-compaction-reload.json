@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Re-read session notes and tasks after compaction",
+      "trigger": "PostCompact",
+      "description": "Prints docs/session-notes.md and the current spec's tasks.md into the conversation so work resumes from the right task.",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/post-compact.sh"
+      },
+      "timeout": 20
+    }
+  ]
+}

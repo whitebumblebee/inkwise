@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Inkwise",
+  "description": "Inkwise suggestions in Gmail, LinkedIn and X, shaped by your writer profile.",
+  "version": "0.0.1",
+  "minimum_chrome_version": "120",
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "action": { "default_title": "Inkwise" },
+  "permissions": ["storage"],
+  "optional_host_permissions": [
+    "https://mail.google.com/*",
+    "https://www.linkedin.com/*",
+    "https://x.com/*"
+  ],
+  "host_permissions": [],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

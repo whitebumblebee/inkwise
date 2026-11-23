@@ -1,1 +1,14 @@
-docs/
+evals/private/
+.env*
+!.env.example
+docs_internal/
+.DS_Store
+node_modules
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+apps/web/e2e/.results/
+evals/.cache/
+coverage/

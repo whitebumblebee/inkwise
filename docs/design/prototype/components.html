@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkwise · Components and states</title>
+<!-- Reference only. Exported from the Claude Design canvas. Never import into the app. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B8322A}a:hover{color:#8E231D}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 1760px; box-sizing: border-box; padding: 72px 80px; background: #FBF6EC; font-family: 'DM Sans', system-ui, sans-serif; color: #1F1B16; display: flex; flex-direction: column; gap: 48px">
+
+  <div>
+    <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B8322A">Components</p>
+    <h1 style="margin: 10px 0 0; font-family: Fraunces, Georgia, serif; font-size: 56px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">The suggestion card, as help fades</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start">
+    <div style="background: #FFFFFF; border: 1px solid #E8DFD0; border-top: 4px solid #6B3FA0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B3FA0">1 · Pointer</span>
+      <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.3">There's an idea hiding in this paragraph</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3D352D">You say AI makes content "better but worse". The real claim is in your next line: your own script got more comments.</p>
+      <div style="background: #F7F2E8; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5; color: #3D352D"><strong style="font-weight: 600">Lesson:</strong> lead with the one thing you believe. Everything else supports it.</div>
+      <div style="display: flex; gap: 8px"><button style="font: inherit; font-size: 13px; font-weight: 600; border: 0; background: #B8322A; color: #FFFFFF; padding: 10px 12px; border-radius: 10px">I'll fix it</button><button style="font: inherit; font-size: 13px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 10px 12px; border-radius: 10px">Show me</button></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E8DFD0; border-top: 4px solid #6B3FA0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B3FA0">2 · Hint</span>
+      <p style="margin: 0; font-size: 17px; line-height: 1.45">This sentence circles a claim it never makes.</p>
+      <button style="align-self: flex-start; font: inherit; font-size: 13px; border: 0; background: transparent; color: #5B5249; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px">More help</button>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E8DFD0; border-top: 4px solid #6B3FA0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B3FA0">3 · Question</span>
+      <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600">What's your one claim?</p>
+      <button style="align-self: flex-start; font: inherit; font-size: 13px; border: 0; background: transparent; color: #5B5249; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px">More help</button>
+    </div>
+    <div style="background: #1F1B16; color: #FBF6EC; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #C4A3F0">Mastered</span>
+      <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.3">You've got this one.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #D9CFBF">You found the real idea yourself 5 times across 3 days. Inkwise stops flagging it. If it comes back, so does the help.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Mode switch</p>
+      <div role="radiogroup" aria-label="Mode" style="align-self: flex-start; display: flex; padding: 4px; border-radius: 999px; background: #F0E7D8">
+        <button role="radio" aria-checked="false" style="font: inherit; font-size: 14px; border: 0; background: transparent; color: #5B5249; padding: 9px 16px; border-radius: 999px">Focus</button>
+        <button role="radio" aria-checked="true" style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #FFFFFF; color: #1F1B16; padding: 9px 16px; border-radius: 999px; box-shadow: 0 1px 3px rgba(60,40,20,0.15)">Gentle</button>
+        <button role="radio" aria-checked="false" style="font: inherit; font-size: 14px; border: 0; background: transparent; color: #5B5249; padding: 9px 16px; border-radius: 999px">Coach</button>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5B5249"><strong style="font-weight: 600; color: #1F1B16">Focus</strong> nothing until you ask · <strong style="font-weight: 600; color: #1F1B16">Gentle</strong> grammar after a sentence, style after a paragraph · <strong style="font-weight: 600; color: #1F1B16">Coach</strong> everything, sooner</p>
+      <p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Proofreading mode</p>
+      <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #1F1B16; font-size: 14px; font-weight: 600">Graduated · proofreading only</span>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Primary button states</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #B8322A; color: #FFFFFF; padding: 11px 16px; border-radius: 10px">Default</button>
+        <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #8E231D; color: #FFFFFF; padding: 11px 16px; border-radius: 10px">Hover</button>
+        <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #B8322A; color: #FFFFFF; padding: 11px 16px; border-radius: 10px; outline: 3px solid #1F5BB8; outline-offset: 2px">Focus</button>
+        <button disabled="" style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #E8DFD0; color: #6B5F52; padding: 11px 16px; border-radius: 10px">Disabled</button>
+        <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #B8322A; color: #FFFFFF; padding: 11px 16px; border-radius: 10px; display: inline-flex; gap: 8px; align-items: center"><svg width="14" height="14" viewbox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" fill="none"></circle><path d="M7 1.5a5.5 5.5 0 0 1 5.5 5.5" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>Reviewing</button>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">"Why?" chips after Reject</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFDF8; color: #1F1B16; padding: 9px 14px; border-radius: 999px">It's my style</button>
+        <button style="font: inherit; font-size: 14px; border: 1.5px solid #1F1B16; background: #1F1B16; color: #FBF6EC; padding: 9px 14px; border-radius: 999px">It's wrong</button>
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFDF8; color: #1F1B16; padding: 9px 14px; border-radius: 999px">Not now</button>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Sync and offline badge</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #E7F1E4; color: #2F5A22; font-size: 14px; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3F7A2C"></span>Synced on 2 devices</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #F3EADB; color: #5B4A38; font-size: 14px; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #8A7A66; box-sizing: border-box"></span>Saving…</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #FBEBDD; color: #7A3800; font-size: 14px; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A04A00"></span>Offline · saved on this device</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #F2ECE2; color: #5B5249; font-size: 14px; font-weight: 500"><span style="width: 8px; height: 2px; background: #6B5F52"></span>Suggestions will retry</span>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Context picker</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button style="font: inherit; font-size: 14px; border: 1.5px solid #1F1B16; background: #1F1B16; color: #FBF6EC; padding: 8px 12px; border-radius: 999px">X · 280</button>
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 8px 12px; border-radius: 999px">LinkedIn</button>
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 8px 12px; border-radius: 999px">Email</button>
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 8px 12px; border-radius: 999px">Article</button>
+        <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 8px 12px; border-radius: 999px">Chapter</button>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start">
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Ask Inkwise</p>
+      <p style="margin: 0; align-self: flex-end; max-width: 85%; background: #1F1B16; color: #FBF6EC; padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 14px; line-height: 1.45">Is the opening too slow for a short?</p>
+      <p style="margin: 0; max-width: 92%; background: #F3EADB; padding: 10px 14px; border-radius: 14px 14px 14px 4px; font-size: 14px; line-height: 1.5">Your hook is in sentence 4: "I wrote one script by myself, badly, at 2 am." What happens if a viewer hears that first?</p>
+      <label style="display: flex; align-items: center; gap: 8px; border: 1px solid #E2D6C3; border-radius: 12px; padding: 4px 4px 4px 12px">
+        <span style="position: absolute; left: -9999px">Ask about your draft</span>
+        <input placeholder="Ask about your draft" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 14px; background: transparent">
+        <button aria-label="Send" style="width: 40px; height: 40px; border: 0; border-radius: 9px; background: #B8322A; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewbox="0 0 16 16" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"></path></svg></button>
+      </label>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Write it for me</p>
+      <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.3">Want to try it yourself first?</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3D352D">I'll ask you three questions and outline from your notes. You write; I point.</p>
+      <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #B8322A; color: #FFFFFF; padding: 11px 14px; border-radius: 10px">Yes, help me write it</button>
+      <button style="font: inherit; font-size: 14px; border: 1px solid #E2D6C3; background: #FFFFFF; color: #1F1B16; padding: 11px 14px; border-radius: 10px">Just draft it for me</button>
+      <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 6px; background: #EFE7F8; color: #4B2A75; font-size: 12px; font-weight: 600">Label on drafted text: Written by Inkwise</span>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E8DFD0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5F52">Reader replay</p>
+      <p style="margin: 0; font-size: 14px; color: #5B5249">What a viewer takes away</p>
+      <p style="margin: 0; font-family: Literata, Georgia, serif; font-size: 16px; line-height: 1.55; font-style: italic">"He tried writing without AI and people liked it more."</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+        <span style="display: flex; gap: 8px"><span style="flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #3F7A2C"></span>Matches your intent, partly</span>
+        <span style="display: flex; gap: 8px"><span style="flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #A04A00"></span>Confused at "better but worse"</span>
+        <span style="display: flex; gap: 8px"><span style="flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #A21C5A"></span>Likely stops at paragraph 3</span>
+      </div>
+    </section>
+
+    <section style="background: #1F1B16; color: #FBF6EC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+      <svg width="56" height="56" viewbox="0 0 40 40" aria-hidden="true" fill="none" stroke="#F07A6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l16-8 16 8-16 8z"></path><path d="M11 19.5v8c0 2.5 4 5 9 5s9-2.5 9-5v-8"></path><path d="M36 16v10"></path></svg>
+      <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F07A6E">Graduation moment</p>
+      <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2">You've graduated in Shorts scripts</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #D9CFBF">Every core rule mastered. From now on I proofread; you write.</p>
+      <button style="font: inherit; font-size: 14px; font-weight: 600; border: 0; background: #F07A6E; color: #1F1B16; padding: 11px 16px; border-radius: 10px">Share on LinkedIn</button>
+    </section>
+  </div>
+</div>
+</body>
+</html>

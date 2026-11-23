@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Regenerate docs/data-model.md on schema save",
+      "trigger": "PostFileSave",
+      "description": "When Kiro saves a Drizzle schema file, regenerates docs/data-model.md from the schema (pnpm db:docs), so the doc never drifts.",
+      "matcher": "packages/db/src/schema/",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/run-on-save.sh db:docs"
+      },
+      "timeout": 60
+    }
+  ]
+}

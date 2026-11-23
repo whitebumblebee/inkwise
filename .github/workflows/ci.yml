@@ -1,0 +1,35 @@
+name: gates
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright browser
+        run: pnpm --filter @inkwise/web exec playwright install --with-deps chromium
+      - name: pnpm gate (typecheck, lint, test, build, e2e)
+        run: pnpm gate
+        env:
+          CI: "true"
+      - name: Client bundle holds no secrets
+        run: bash scripts/audit/scan-client-bundle.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: apps/web/e2e/.results
+          if-no-files-found: ignore

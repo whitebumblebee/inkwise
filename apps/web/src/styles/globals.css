@@ -1,0 +1,122 @@
+/* The design tokens, copied verbatim from docs/design/tokens.css (tokens-sync.test.ts fails on drift). */
+@import "./tokens.css";
+@import "tailwindcss";
+
+/*
+ * Tailwind theme = the tokens, and nothing else. `--*: initial` removes Tailwind's default
+ * colours, sizes, radii and shadows, so a class that isn't a token doesn't exist.
+ * `inline` makes utilities emit var(--ink-…) so light/dark switching keeps working.
+ */
+/* `reference`: Tailwind must not re-declare these variables. Several share names with tokens
+ * (--radius-page, --font-display, --text-title, --shadow-card), and re-declaring them as
+ * var(--same-name) makes them circular, so the token would silently stop working. */
+@theme inline reference {
+  --*: initial;
+
+  --color-paper: var(--ink-paper);
+  --color-paper-editor: var(--ink-paper-editor);
+  --color-sheet: var(--ink-sheet);
+  --color-sheet-warm: var(--ink-sheet-warm);
+  --color-sand: var(--ink-sand);
+  --color-sand-strong: var(--ink-sand-strong);
+  --color-lesson: var(--ink-lesson);
+  --color-line: var(--ink-line);
+  --color-line-strong: var(--ink-line-strong);
+  --color-ink: var(--ink-text);
+  --color-body: var(--ink-text-body);
+  --color-soft: var(--ink-text-soft);
+  --color-muted: var(--ink-text-muted);
+  --color-accent: var(--ink-accent);
+  --color-accent-hover: var(--ink-accent-hover);
+  --color-on-accent: var(--ink-on-accent);
+  --color-focus: var(--ink-focus);
+  --color-ok: var(--ink-ok);
+  --color-ok-bg: var(--ink-ok-bg);
+  --color-ok-text: var(--ink-ok-text);
+  --color-warn: var(--ink-warn);
+  --color-warn-bg: var(--ink-warn-bg);
+  --color-warn-text: var(--ink-warn-text);
+  --color-cat-idea: var(--cat-idea);
+  --color-cat-idea-bg: var(--cat-idea-bg);
+  --color-cat-specificity: var(--cat-specificity);
+  --color-cat-specificity-bg: var(--cat-specificity-bg);
+  --color-cat-repetition: var(--cat-repetition);
+  --color-cat-repetition-bg: var(--cat-repetition-bg);
+  --color-cat-reader: var(--cat-reader);
+  --color-cat-reader-bg: var(--cat-reader-bg);
+  --color-cat-readability: var(--cat-readability);
+  --color-cat-readability-bg: var(--cat-readability-bg);
+  --color-cat-correctness: var(--cat-correctness);
+  --color-cat-correctness-bg: var(--cat-correctness-bg);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* next/font sets --font-*-loaded; tokens.css provides the fallbacks. */
+  --font-display: var(--font-fraunces-loaded), var(--font-display);
+  --font-reading: var(--font-literata-loaded), var(--font-reading);
+  --font-ui: var(--font-dm-sans-loaded), var(--font-ui);
+  --font-mono: var(--font-mono);
+
+  --text-display-xl: var(--text-display-xl);
+  --text-display-l: var(--text-display-l);
+  --text-display-m: var(--text-display-m);
+  --text-display-s: var(--text-display-s);
+  --text-title: var(--text-title);
+  --text-editor: var(--text-editor);
+  --text-editor--line-height: 1.8;
+  --text-editor-phone: var(--text-editor-phone);
+  --text-editor-phone--line-height: 1.75;
+  --text-ui-l: var(--text-ui-l);
+  --text-ui: var(--text-ui);
+  --text-ui-s: var(--text-ui-s);
+
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --tracking-display: var(--tracking-display);
+  /* README "Type": overlines 0.06–0.1em; reading text 1.8 (editor), 1.75 on phones. */
+  --tracking-overline: 0.08em;
+  --leading-display: 1.05;
+  --leading-reading: 1.8;
+  --leading-reading-phone: 1.75;
+  --leading-ui: 1.5;
+
+  /* 4 px base: p-1 = 4 px, p-4 = 16 px, p-16 = 64 px. */
+  --spacing: var(--space-1);
+
+  --radius-page: var(--radius-page);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-sheet: var(--radius-sheet);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-page: var(--shadow-page);
+
+  /* handoff.md layout rules: landing nav collapses < 640, panel drops < 960, landing max 1280. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1280px;
+  --container-landing: 1280px;
+  --container-section: 1180px;
+  --container-library: 1060px;
+  --container-editor: 1408px;
+}
+
+@layer base {
+  html {
+    background: var(--ink-paper);
+    color: var(--ink-text-body);
+    font-family: var(--font-dm-sans-loaded), var(--font-ui);
+  }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink-focus);
+    outline-offset: 2px;
+  }
+}

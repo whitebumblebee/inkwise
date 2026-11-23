@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Save session notes before compaction",
+      "trigger": "PreCompact",
+      "description": "Writes the current task, changed files, and the kept Decisions / Open questions sections to docs/session-notes.md, and tells the summarizer what to keep.",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/pre-compact.sh"
+      },
+      "timeout": 20
+    }
+  ]
+}
