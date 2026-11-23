@@ -12,3 +12,4 @@ next-env.d.ts
 apps/web/e2e/.results/
 evals/.cache/
 coverage/
+.vscode/

@@ -1,8 +1,9 @@
 # Brief 05: Adaptive help, graduation and progress (learning to write as a human)
 
 ## Who and why
-Inkwise should make itself unnecessary. Help fades per rule as the writer improves,
-progress is visible, and a writer can **graduate**, then keep Inkwise as a proofreader.
+Good coaching steps back as you grow. Help fades per rule as the writer masters it,
+progress is visible, and a writer can **graduate** in a genre — shifting Inkwise from active
+coach into a quiet proofreader and on-demand editor.
 
 ## User stories
 - At first I get a pointer, a lesson, and Show me available. As I improve at a rule, I get

@@ -23,13 +23,14 @@ export default function Home() {
           id="hero-title"
           className="max-w-section font-display text-display-xl font-semibold leading-display tracking-display text-ink"
         >
-          Write like you, but better.
+          Own your ink. <span className="text-accent">Skip the slop.</span>
         </h1>
         {/* 68ch: README "The draft is the hero" (layout measure, not a visual token). */}
         <p className="max-w-[68ch] font-reading text-ui-l leading-reading text-body">
-          Inkwise points at what makes a draft generic, wrong or hard to read,
-          and shows you how to fix it yourself. It learns how you think and
-          write, and its help fades as you grow.
+          Inkwise helps you write clear, correct English anyone can follow — without
+          handing your words to generic AI. It teaches you the rules as you draft,
+          learns how you think and write, and shifts from coach to quiet editor as
+          your craft grows.
         </p>
         <p className="text-ui text-soft">
           Opening for Kiroween 2026 in December.

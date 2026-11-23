@@ -84,10 +84,7 @@ one always-on instance for sync and clients that reconnect when a connection tim
 | 06 everywhere | Chrome extension, MCP server |
 | 07 launch | Landing, onboarding, privacy, admin cost page, limits, judge account |
 
-## How it gets built
-- **You** make the design (Claude Design, exported to `docs/design/`) and the eval data,
-  and you approve every spec phase and checkpoint.
-- **Kiro** turns each brief into a spec (requirements → design → tasks) and builds it task
-  by task, following steering, hooks and gates. The specs run serially, 01 to 07.
-- **Claude (here)** reviews the Session 0 proposal and helps with judgement calls, the
-  demo and the write-up.
+## Development workflow
+- Visual design tokens, component specs and reference screens live in `docs/design/`.
+- Each brief in `docs/briefs/01–07` is built serially as a Kiro spec (requirements → design →
+  tasks) under `.kiro/specs/`, governed by `.kiro/steering/`, hooks, quality gates, and evals.

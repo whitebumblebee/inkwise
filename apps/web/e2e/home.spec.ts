@@ -6,7 +6,7 @@ test("home page renders with the design tokens and no sideways scroll", async ({
 
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "Write like you, but better." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Own your ink. Skip the slop." })).toBeVisible();
 
   // No sideways scroll at this width (tech.md: works at 375 px and 1440 px).
   const { scrollWidth, innerWidth } = await page.evaluate(() => ({

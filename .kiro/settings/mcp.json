@@ -30,8 +30,7 @@
       "command": "npx",
       "args": ["-y", "@google-cloud/gcloud-mcp@0.5.3"],
       "env": {
-        "CLOUDSDK_CONFIG": "${HOME}/.config/gcloud-inkwise",
-        "CLOUDSDK_CORE_PROJECT": "inkwise-515517"
+        "CLOUDSDK_CONFIG": "${HOME}/.config/gcloud-inkwise"
       },
       "disabled": false
     }

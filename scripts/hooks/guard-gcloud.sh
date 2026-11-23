@@ -16,8 +16,18 @@ if ! printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]/])(gcloud|gsutil|bq)([[:spa
 fi
 
 expected_config="$HOME/.config/gcloud-inkwise"
-want_project="$(grep -E '^INKWISE_GCP_PROJECT=' "$root/.env.example" | cut -d= -f2-)"
-want_account="$(grep -E '^INKWISE_GCP_ACCOUNT=' "$root/.env.example" | cut -d= -f2-)"
+_read_var() {
+  local key="$1" val=""
+  if [ -f "$root/.envrc" ]; then
+    val="$(grep -E "^(export[[:space:]]+)?$key=" "$root/.envrc" | tail -1 | cut -d= -f2- | sed -E 's/[[:space:]]*#.*$//; s/^["'"'"']//; s/["'"'"']$//' || true)"
+  fi
+  if [ -z "$val" ] && [ -f "$root/.env.example" ]; then
+    val="$(grep -E "^$key=" "$root/.env.example" | tail -1 | cut -d= -f2- | sed -E 's/[[:space:]]*#.*$//; s/^["'"'"']//; s/["'"'"']$//' || true)"
+  fi
+  printf '%s' "$val"
+}
+want_project="${INKWISE_GCP_PROJECT:-$(_read_var INKWISE_GCP_PROJECT)}"
+want_account="${INKWISE_GCP_ACCOUNT:-$(_read_var INKWISE_GCP_ACCOUNT)}"
 
 # Repo scripts source scripts/lib/guard-gcloud.sh, which sets and checks the config itself.
 uses_repo_script=0

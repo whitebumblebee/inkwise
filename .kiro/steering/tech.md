@@ -117,7 +117,7 @@ Focused: `pnpm test:rubric`, `pnpm test:help`, `pnpm eval <name> [--smoke]`.
   - Never mock the thing being tested.
 - Every gcloud command and deploy script uses CLOUDSDK_CONFIG="$HOME/.config/gcloud-inkwise"
   (set by the repo's .envrc). Scripts stop unless `gcloud config get account` and
-  `gcloud config get project` match the Inkwise account and project in .env.example.
+  `gcloud config get project` match INKWISE_GCP_ACCOUNT and INKWISE_GCP_PROJECT in .envrc.
   Never touch another Google Cloud account or project.
 - Never run git commit or git push.
 

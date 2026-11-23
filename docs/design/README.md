@@ -1,7 +1,7 @@
 # Inkwise design
 
-The visual design for Inkwise, made in Claude Design and exported here for Kiro.
-Everything in the app is built from this folder; nothing here is imported by the app.
+The visual design for Inkwise, exported here as static tokens, component specs, and screen
+references. Everything in the app is built from this folder; nothing here is imported by the app.
 
 ## What's in this folder
 
@@ -13,8 +13,6 @@ Everything in the app is built from this folder; nothing here is imported by the
 | `handoff.md` | The handoff brief for a coding agent: screens, routes, priorities | Paste or `#[[file:]]` it in spec sessions |
 | `screens/*.png` | One PNG per screen per width (2× scale) | Drag into spec chats; compare at checkpoints |
 | `prototype/*.html` | Static HTML of each screen, for reference only | Open in a browser to inspect spacing; never import |
-
-Source canvas (editable): https://claude.ai/artifact/6nqgh4kutK5FczNnRWMDXr
 
 ## Principles
 

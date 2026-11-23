@@ -9,10 +9,11 @@ file is the short version every task needs.
 
 ## What it is
 
-A writing copilot that learns how one person thinks and writes, helps them write correct,
-clear English in their own voice without AI slop, and teaches the rules until they don't
-need it. A paid SaaS for individual writers; also our Kiroween 2026 entry (Frankenstein),
-due 4 December 2026.
+**Own your ink. Skip the slop.** A writing copilot that learns how one person thinks and
+writes, helps them write correct, clear English in their own voice without AI slop, teaches
+the rules of the language, and shifts from active coach into a quiet personal editor as
+their craft grows. A paid SaaS for individual writers; also our Kiroween 2026 entry
+(Frankenstein).
 
 ## Users
 

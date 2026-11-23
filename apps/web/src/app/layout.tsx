@@ -8,8 +8,9 @@ const literata = Literata({ subsets: ["latin"], variable: "--font-literata-loade
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans-loaded", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Inkwise · write like you, but better",
-  description: "A writing copilot that learns how you think and write, and teaches you until you don't need it.",
+  title: "Inkwise · Own your ink. Skip the slop.",
+  description:
+    "An AI writing editor that teaches clear, correct English while keeping your voice unmistakably yours.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

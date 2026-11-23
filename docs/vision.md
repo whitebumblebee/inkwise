@@ -1,9 +1,12 @@
 # Inkwise: vision
 
 ## What it is
+**Own your ink. Skip the slop.**
+
 A **writing copilot** that learns **how you think and write**. It helps you write correct,
-clear English in **your own voice**, without AI slop. It teaches you the rules as you go,
-until you don't need it any more.
+clear English that anyone can understand, in **your own voice**, without generic AI slop.
+It teaches you the rules of the language as you go, and shifts from active coach into a
+quiet personal editor as your craft grows.
 
 ## Who it's for
 People who write for a living or for their work, many of them in English as a second
@@ -75,10 +78,11 @@ pasting their drafts into generic chat apps.
    Each trait is marked as a **strength** (Inkwise uses it in suggestions), **your voice**
    (kept), or **a habit to change** (Inkwise helps you drop it over time). You can read the
    profile and correct it.
-7. **Help fades, and you graduate.** For each rule, help moves from a pointer with the
-   rewrite available, to a hint, to just a question. When you master every core rule in a
-   genre, you **graduate** in it. After that, Inkwise is a proofreader you can still call
-   on for a full review. If an old habit comes back, so does the help.
+7. **Coaching fades; your editor stays.** For each rule, coaching steps down from a pointer
+   with the rewrite available, to a hint, to just a question. When you master every core rule
+   in a genre, you **graduate** in it. From there, Inkwise becomes a quiet proofreader and
+   on-demand editor you keep beside your drafts. If an old habit comes back, coaching for that
+   rule returns quietly.
 8. **Progress you can see.** Your habits fade and your skills grow over weeks, with your
    own before-and-after sentences as proof.
 9. **Write anywhere.**
@@ -106,8 +110,9 @@ Inkwise stitches together parts that don't naturally fit:
 - **A browser extension** that works inside other companies' editors (Gmail, LinkedIn, X).
 - **An MCP server** that lets other AI tools borrow your voice and rules.
 
-Together they make something none of them can be alone: an AI that helps you write
-*like you, but better*, until you don't need it.
+Together they make something none of them can be alone: an AI editor that helps you own
+your ink, master clear English, and skip the slop — shifting from coach to quiet editor as
+you grow.
 
 ## Business
 - **Now:** the Kiroween 2026 entry (Frankenstein), due 4 December 2026. Also enter Ghost of

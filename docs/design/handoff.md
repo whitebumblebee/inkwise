@@ -53,7 +53,6 @@ components; don't invent new colours or card styles.
 - Keyboard-operable; contrast ≥ 4.5:1 for text; reduced motion respected.
 - A checkpoint screenshot is placed next to the design PNG.
 
-## Source
+## Updates
 
-Editable canvas in Claude Design: https://claude.ai/artifact/6nqgh4kutK5FczNnRWMDXr
-If the design changes, it is re-exported into `docs/design/`; then update tokens and components to match.
+If the design changes, re-export into `docs/design/` and update tokens and components to match.

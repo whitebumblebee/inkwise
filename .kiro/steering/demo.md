@@ -16,7 +16,7 @@ Under 3 minutes. Recorded at 1440 px on the production URL, with the phone shots
 | 1:50–2:15 | Offline, two devices | Phone offline edits + laptop edits merge, nothing lost; underline stays on its words | 02 |
 | 2:15–2:35 | The extension in LinkedIn | Same suggestions in the LinkedIn post box | 06 |
 | 2:35–2:55 | The MCP server in another AI tool | Another tool calls review_draft and get_voice_profile | 06 |
-| 2:55–3:00 | Close | URL, "your voice, until you don't need us" | — |
+| 2:55–3:00 | Close | URL, "Own your ink. Skip the slop." | — |
 
 ## The seeded demo account
 - `demo@inkwise.io` (judge account: `judge@inkwise.io`), created by `pnpm seed --profile demo`.
