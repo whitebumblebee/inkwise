@@ -1,8 +1,29 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { getTableConfig, PgTable } from "drizzle-orm/pg-core";
-import { isTable } from "drizzle-orm";
+import {
+  getTableConfig,
+  PgDialect,
+  PgTable,
+  type PgColumn,
+} from "drizzle-orm/pg-core";
+import { is, isTable, SQL } from "drizzle-orm";
 import * as schema from "./schema/index.ts";
+
+const dialect = new PgDialect();
+
+/**
+ * A column's default as it reads in SQL: `now()` for `defaultNow()`, the value for a plain
+ * default. A default set only in app code (`$defaultFn`) has no SQL form, so it says so.
+ */
+function renderDefault(c: PgColumn): string {
+  if (!c.hasDefault) return "";
+  const d = c.default;
+  if (d === undefined) return c.defaultFn ? "(set in app code)" : "";
+  if (is(d, SQL)) return dialect.sqlToQuery(d).sql;
+  if (typeof d === "string") return d === "" ? "''" : d;
+  if (typeof d === "object" && d !== null) return JSON.stringify(d);
+  return String(d);
+}
 
 /**
  * Generates docs/data-model.md from the Drizzle schema. Run by `pnpm db:docs` and by the
@@ -45,11 +66,7 @@ export function renderDataModel(): string {
       const ref = fk
         ? `${getTableConfig(fk.reference().foreignTable).name}.${fk.reference().foreignColumns[0]?.name} (on delete ${fk.onDelete ?? "no action"})`
         : "";
-      const def = c.hasDefault
-        ? c.default !== undefined
-          ? String(c.default)
-          : "sql"
-        : "";
+      const def = renderDefault(c);
       lines.push(
         `| ${c.name}${c.primary ? " (pk)" : ""} | ${c.getSQLType()} | ${c.notNull ? "no" : "yes"} | ${def} | ${ref} |`,
       );

@@ -1,6 +1,14 @@
 import { encrypt, newDataKey, type KeyWrapper } from "@inkwise/core/crypto";
 import { uuidv7 } from "@inkwise/core/ids";
-import { book, document, revision, usageEvent, user, userKey, workspace } from "../schema/index.ts";
+import {
+  book,
+  document,
+  revision,
+  usageEvent,
+  user,
+  userKey,
+  workspace,
+} from "../schema/index.ts";
 
 /**
  * The heavy user from brief 01: 300 documents, a 60,000-word book and 3 months of history.
@@ -24,7 +32,14 @@ export const HEAVY: HeavySeed = {
   days: 90,
 };
 
-const GENRES = ["script", "blog", "social_post", "short_story", "technical", "email"] as const;
+const GENRES = [
+  "script",
+  "blog",
+  "social_post",
+  "short_story",
+  "technical",
+  "email",
+] as const;
 const WORDS =
   "the script viewer comments week video draft reader point story idea quiet morning train signal phone laptop chapter river city detail claim launch review team".split(
     " ",
@@ -61,7 +76,11 @@ type Insert = {
   usageEvent: (typeof usageEvent.$inferInsert)[];
 };
 
-export async function buildHeavyUser(wrapper: KeyWrapper, spec: HeavySeed = HEAVY, now = Date.now()): Promise<Insert> {
+export async function buildHeavyUser(
+  wrapper: KeyWrapper,
+  spec: HeavySeed = HEAVY,
+  now = Date.now(),
+): Promise<Insert> {
   const rand = rng(42);
   const DAY = 86_400_000;
   const userId = uuidv7(now - spec.days * DAY);
@@ -70,10 +89,21 @@ export async function buildHeavyUser(wrapper: KeyWrapper, spec: HeavySeed = HEAV
   const enc = (table: string, column: string, rowId: string, text: string) =>
     encrypt(dek, text, { userId, table, column, rowId });
 
+  const { wrapped, keyVersion } = await wrapper.wrap(dek, { userId });
+
   const rows: Insert = {
-    user: [{ id: userId, userId, email: spec.email, name: "Heavy Writer (seeded)", seeded: true, signupSource: "seed" }],
+    user: [
+      {
+        id: userId,
+        userId,
+        email: spec.email,
+        name: "Heavy Writer (seeded)",
+        seeded: true,
+        signupSource: "seed",
+      },
+    ],
     workspace: [{ id: workspaceId, userId }],
-    userKey: [{ userId, wrappedDek: await wrapper.wrap(dek), kekVersion: wrapper.keyVersion }],
+    userKey: [{ userId, wrappedDek: wrapped, kekVersion: keyVersion }],
     book: [],
     document: [],
     revision: [],
@@ -81,7 +111,12 @@ export async function buildHeavyUser(wrapper: KeyWrapper, spec: HeavySeed = HEAV
   };
 
   const bookId = uuidv7(now - spec.days * DAY);
-  rows.book.push({ id: bookId, userId, workspaceId, titleEnc: enc("book", "title_enc", bookId, "The River City (seeded)") });
+  rows.book.push({
+    id: bookId,
+    userId,
+    workspaceId,
+    titleEnc: enc("book", "title_enc", bookId, "The River City (seeded)"),
+  });
 
   const chapterWords = Math.floor(spec.bookWords / spec.bookChapters);
   for (let i = 0; i < spec.documents; i++) {
@@ -96,7 +131,12 @@ export async function buildHeavyUser(wrapper: KeyWrapper, spec: HeavySeed = HEAV
       bookId: inBook ? bookId : null,
       position: inBook ? i + 1 : null,
       genre: inBook ? "novel_chapter" : GENRES[i % GENRES.length]!,
-      titleEnc: enc("document", "title_enc", docId, inBook ? `Chapter ${i + 1}` : `Draft ${i + 1}: ${prose(rand, 4)}`),
+      titleEnc: enc(
+        "document",
+        "title_enc",
+        docId,
+        inBook ? `Chapter ${i + 1}` : `Draft ${i + 1}: ${prose(rand, 4)}`,
+      ),
       wordCount: words,
       createdAt: new Date(created),
       updatedAt: new Date(created + DAY),
@@ -113,7 +153,12 @@ export async function buildHeavyUser(wrapper: KeyWrapper, spec: HeavySeed = HEAV
         kind: "auto",
         origin: "writer",
         // Spec 02 replaces this with encoded Yjs state; until then the snapshot is the text.
-        stateEnc: enc("revision", "state_enc", revId, prose(rand, Math.max(20, Math.floor((words * n) / revisions)))),
+        stateEnc: enc(
+          "revision",
+          "state_enc",
+          revId,
+          prose(rand, Math.max(20, Math.floor((words * n) / revisions))),
+        ),
         wordCount: Math.floor((words * n) / revisions),
         createdAt: new Date(created + n * 3_600_000),
       });

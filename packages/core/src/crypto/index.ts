@@ -3,16 +3,26 @@ import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 /**
  * Envelope encryption for user text at rest (tech.md "Encryption").
  * Each user has a 256-bit data key (DEK). The DEK is stored only wrapped by a key
- * encryption key (KEK): Cloud KMS when deployed (spec 01 adds KmsKeyWrapper), a local
+ * encryption key (KEK): Cloud KMS when deployed (`KmsKeyWrapper` in ./kms.ts), a local
  * key in development. Ciphertext layout: [version 1][key version 1][iv 12][tag 16][data].
  * The AAD binds a ciphertext to its user, table, column and row, so it can't be moved.
  */
 const FORMAT = 1;
 
+/** Who a data key belongs to. The wrapped key is bound to this user (AAD `user_key|<userId>`). */
+export interface KeyOwner {
+  userId: string;
+}
+
+export interface WrappedKey {
+  wrapped: Buffer;
+  /** The KEK version that wrapped it; stored in `user_key.kek_version`. */
+  keyVersion: number;
+}
+
 export interface KeyWrapper {
-  readonly keyVersion: number;
-  wrap(dek: Buffer): Promise<Buffer>;
-  unwrap(wrapped: Buffer, keyVersion: number): Promise<Buffer>;
+  wrap(dek: Buffer, owner: KeyOwner): Promise<WrappedKey>;
+  unwrap(wrapped: Buffer, keyVersion: number, owner: KeyOwner): Promise<Buffer>;
 }
 
 export interface Aad {
@@ -83,27 +93,40 @@ export const decryptText = (dek: Buffer, blob: Uint8Array, aad: Aad): string =>
 
 /** Wraps DEKs with a local AES-256 key. For local development, tests and seeding only. */
 export class LocalKeyWrapper implements KeyWrapper {
-  readonly keyVersion = 1;
+  static readonly KEY_VERSION = 1;
   constructor(private readonly kek: Buffer) {
     if (kek.length !== 32)
       throw new Error("LOCAL_KEK_BASE64 must decode to 32 bytes");
   }
-  async wrap(dek: Buffer): Promise<Buffer> {
-    return encrypt(
-      this.kek,
-      dek,
-      { userId: "-", table: "user_key", column: "wrapped_dek", rowId: "-" },
-      this.keyVersion,
-    );
-  }
-  async unwrap(wrapped: Buffer, keyVersion: number): Promise<Buffer> {
-    if (keyVersion !== this.keyVersion)
-      throw new DecryptError(`unknown KEK version ${keyVersion}`);
-    return decrypt(this.kek, wrapped, {
-      userId: "-",
+  private static aad(owner: KeyOwner): Aad {
+    return {
+      userId: owner.userId,
       table: "user_key",
       column: "wrapped_dek",
-      rowId: "-",
-    });
+      rowId: owner.userId,
+    };
+  }
+  async wrap(dek: Buffer, owner: KeyOwner): Promise<WrappedKey> {
+    const keyVersion = LocalKeyWrapper.KEY_VERSION;
+    return {
+      wrapped: encrypt(this.kek, dek, LocalKeyWrapper.aad(owner), keyVersion),
+      keyVersion,
+    };
+  }
+  async unwrap(
+    wrapped: Buffer,
+    keyVersion: number,
+    owner: KeyOwner,
+  ): Promise<Buffer> {
+    if (keyVersion !== LocalKeyWrapper.KEY_VERSION)
+      throw new DecryptError(`unknown KEK version ${keyVersion}`);
+    return decrypt(this.kek, wrapped, LocalKeyWrapper.aad(owner));
   }
 }
+
+export { KeysUnavailableError, KmsKeyWrapper, type KmsClient } from "./kms.ts";
+export {
+  assertKeyWrapperAllowed,
+  selectKeyWrapper,
+  type KeyWrapperEnv,
+} from "./select.ts";

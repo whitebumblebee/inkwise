@@ -49,8 +49,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
 
 ## Tasks
 
-- [ ] 1. Prove RLS, the app role, `db.forUser` and KMS envelope encryption end to end
-  - [ ] 1.1 Add RLS policies to the existing tables and the role, grant and FORCE migration
+- [x] 1. Prove RLS, the app role, `db.forUser` and KMS envelope encryption end to end
+  - [x] 1.1 Add RLS policies to the existing tables and the role, grant and FORCE migration
     - Check the Drizzle 0.45 `pgPolicy` / `enableRLS` docs (Context7) before writing code.
     - Create `packages/db/src/schema/rls.ts` with `ownRows(name, userIdColumn)` and
       `systemRows(name, purpose, forCmd)`, using
@@ -69,7 +69,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       that `inkwise_app` has `rolbypassrls = false`, `rolsuper = false` and owns no table.
       It fails on migration `0000` alone and passes after.
     - _Requirements: 5.10, 6.2, 6.3, 6.6_
-  - [ ] 1.2 Change the KeyWrapper signature and add `KmsKeyWrapper` and wrapper selection
+  - [x] 1.2 Change the KeyWrapper signature and add `KmsKeyWrapper` and wrapper selection
     - Check the Cloud KMS Node client docs (`KeyManagementServiceClient.encrypt` / `decrypt`,
       `additionalAuthenticatedData`, `ciphertextCrc32c`, the response `name`) before coding.
     - In `packages/core/src/crypto/index.ts` change `KeyWrapper.wrap` to
@@ -92,7 +92,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       `KeysUnavailableError` with no key material in its message, and an old enabled
       version still unwraps. `select-key-wrapper.test.ts` covers the startup refusal.
     - _Requirements: 7.6, 7.7, 7.8, 7.9_
-  - [ ] 1.3 Build `db.forUser`, `withSystem`, the field codec, the per-request key source and the first repository
+  - [x] 1.3 Build `db.forUser`, `withSystem`, the field codec, the per-request key source and the first repository
     - Create `packages/db/src/client.ts` (runtime pool from `DATABASE_URL` only, and
       `assertRuntimeRole(pool, env)` per design §1), `packages/db/src/repo/scope.ts`
       (`forUser` opens a transaction and runs `select set_config('app.user_id', $1, true)`
@@ -112,7 +112,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       transaction mode needs); `migrate.test.ts` for the missing-variable exit;
       `documents.test.ts` for the 50-item limit, ordering and the `null` on a foreign id.
     - _Requirements: 6.1, 6.3, 6.7, 6.10, 7.2, 7.3, 7.10_
-  - [ ] 1.4 Write the property test for per-user isolation
+  - [x] 1.4 Write the property test for per-user isolation
     - **Property 6: Per-user isolation across every repository method**
     - File: `packages/db/src/repo/isolation.property.test.ts`, with a shared helper
       `packages/db/src/test/pg.ts` (PGlite by default, real Postgres when
@@ -124,7 +124,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       returns zero rows and inserts fail; `usage_event` reads never return null-user rows.
       Control: the same raw select as the owner without `SET ROLE` returns B's rows.
     - **Validates: Requirements 6.1, 6.4, 6.5, 6.6, 6.9**
-  - [ ] 1.5 Write the property test for the Writer_Text round trip
+  - [x] 1.5 Write the property test for the Writer_Text round trip
     - **Property 9: Writer_Text survives a write-then-read round trip**
     - File: `packages/db/src/repo/codec.property.test.ts`. Write a document title through
       `forUser` as `inkwise_app`, read it back decrypted; run once with `LocalKeyWrapper`
@@ -132,13 +132,13 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       row, column or user fails with `DecryptError` whose message holds no ciphertext or
       plaintext.
     - **Validates: Requirements 7.2, 7.3, 7.4, 7.5**
-  - [ ] 1.6 Write the property test for one unwrap per request
+  - [x] 1.6 Write the property test for one unwrap per request
     - **Property 10: A request unwraps the Data_Key at most once**
     - File: `packages/db/src/repo/keys.property.test.ts`. For any sequence of repository
       calls within one request scope, a counting fake `KeyWrapper` records at most one
       `unwrap`.
     - **Validates: Requirements 7.10**
-  - [ ] 1.7 Write the property test for paging
+  - [x] 1.7 Write the property test for paging
     - **Property 11: Paging returns every row once in a stable order**
     - File: `packages/db/src/repo/paging.property.test.ts`. Paging `documents.list` to the
       end returns every document exactly once in non-increasing `(updated_at, id)` order,
@@ -151,8 +151,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     note with docs checked, the `@google-cloud/kms` reason, and what is NOT done.
   - _Requirements: 5.10, 6.1–6.7, 6.9, 6.10, 7.2–7.10_
 
-- [ ] 2. Complete the core data model
-  - [ ] 2.1 Add the new tables and columns
+- [x] 2. Complete the core data model
+  - [x] 2.1 Add the new tables and columns
     - Create `packages/db/src/schema/auth.ts` (`account` with no OAuth tokens, `session`
       with `session_token_hash`, `verification_token`), `review.ts` (`suggestion` and its
       enums, every Writer_Text field `_enc`), `learning.ts` (`writer_profile`,
@@ -171,7 +171,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests: the isolation property test (1.4) now covers the new tables without changes;
       `migrations.rls.test.ts` passes for them.
     - _Requirements: 5.1, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 6.2, 7.1_
-  - [ ] 2.2 Add schema catalog tests, the additive-migration check and regenerate the data-model doc
+  - [x] 2.2 Add schema catalog tests, the additive-migration check and regenerate the data-model doc
     - Create `packages/db/src/schema/catalog.test.ts`: every User_Data_Table has `user_id`
       and forced RLS; new tables have UUIDv7 ids, `timestamptz` and integer money; the
       Auth.js tables exist; the `genre`, `platform`, `book_id`, `position` and
@@ -183,7 +183,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Fix `packages/db/src/docs.ts` to print SQL defaults instead of `[object Object]`, run
       `pnpm db:docs`, and add a test that `docs/data-model.md` equals the generator output.
     - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.8, 5.9, 5.10, 5.12, 6.2, 7.1_
-  - [ ] 2.3 Add the repositories for the new tables
+  - [x] 2.3 Add the repositories for the new tables
     - Create `packages/db/src/repo/{books,revisions,suggestions,profiles,skill-states,usage-read}.ts`:
       `books.get`, `revisions.latest(documentId)`, `suggestions.get` /
       `listForRevision(revisionId, cursor)` through the codec, `profiles.latest` /
@@ -194,13 +194,13 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       `usage.list` never returns null-user rows, `writer_profile` has no `UPDATE` grant
       (an `update` as `inkwise_app` fails).
     - _Requirements: 5.4, 5.6, 5.7, 6.7, 6.9, 6.10_
-  - [ ] 2.4 Write the property test for profile versions and skill-state uniqueness
+  - [x] 2.4 Write the property test for profile versions and skill-state uniqueness
     - **Property 22: writer_profile versions increase and never change**
     - File: `packages/db/src/repo/profiles.property.test.ts`. Versions are `1..n` in order,
       earlier rows are byte-identical after later inserts, and `skill_state` keeps one row
       per `(user, rule, genre)` across any upsert sequence.
     - **Validates: Requirements 5.6, 5.7**
-  - [ ] 2.5 Enforce that queries live only in the repository
+  - [x] 2.5 Enforce that queries live only in the repository
     - Add `no-restricted-imports` for `@inkwise/db/schema` and `drizzle-orm` outside
       `packages/db` to the root ESLint config (`eslint.config.*`).
     - Extend `packages/db/src/repo/scope.test.ts`: fail when `app.system` or `withSystem`
@@ -212,8 +212,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     regenerated `docs/data-model.md`; `pnpm gate` output; no screen touched; KIRO_LOG note.
   - _Requirements: 5.1–5.10, 5.12, 6.2, 6.7–6.10, 7.1_
 
-- [ ] 3. Add the shared document schema
-  - [ ] 3.1 Create the ProseMirror schema, validator and word count
+- [x] 3. Add the shared document schema
+  - [x] 3.1 Create the ProseMirror schema, validator and word count
     - Create `packages/core/src/doc/{schema.ts,validate.ts,words.ts,index.ts}` and the
       `./doc` export in `packages/core/package.json`. Nodes and marks as design §8 (TipTap
       camelCase names, `inkwiseOrigin` mark). `validateDocJson` rejects an unknown node or
@@ -226,14 +226,14 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       `imports.test.ts`, which reads every `doc/` source and fails on any import other than
       `prosemirror-model`, `yjs` and relative paths.
     - _Requirements: 12.1, 12.2, 12.5, 12.6_
-  - [ ] 3.2 Write the Yjs converter
+  - [x] 3.2 Write the Yjs converter
     - Check the y-prosemirror XmlFragment format and TipTap Collaboration's default field
       name (Context7) first.
     - Create `packages/core/src/doc/yjs.ts`: `docToYDoc(json, field = "default")` and
       `yDocToDoc(ydoc, field)`.
     - Tests: `yjs.test.ts` with a heading, a nested list, a link and an `inkwiseOrigin` mark.
     - _Requirements: 12.3_
-  - [ ] 3.3 Write the property test for the document schema
+  - [x] 3.3 Write the property test for the document schema
     - **Property 18: The document schema round-trips through Yjs**
     - File: `packages/core/src/doc/doc.property.test.ts`. Generated valid documents round-
       trip equal; `wordCount` matches across the round trip; our converter's Yjs output
@@ -246,7 +246,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     KIRO_LOG; no screen touched.
   - _Requirements: 12.1–12.6_
 
-- [ ] 4. CHECKPOINT A: data layer, isolation, encryption and document schema
+- [x] 4. CHECKPOINT A: data layer, isolation, encryption and document schema
   - Run `pnpm gate` and paste the output.
   - Screenshots at 375 px and 1440 px of the home page (the only screen; unchanged).
   - No AI route touched, so no eval. No deploy, sync, jobs or extension change, so no

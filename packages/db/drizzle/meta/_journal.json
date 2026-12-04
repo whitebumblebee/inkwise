@@ -8,6 +8,34 @@
       "when": 1795462010939,
       "tag": "0000_cloudy_the_fallen",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796383832214,
+      "tag": "0001_panoramic_grim_reaper",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796383844607,
+      "tag": "0002_roles_grants_force_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796386676479,
+      "tag": "0003_deep_ulik",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796387073110,
+      "tag": "0004_force_rls_new_tables",
+      "breakpoints": true
     }
   ]
 }

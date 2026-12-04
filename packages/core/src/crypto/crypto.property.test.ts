@@ -60,9 +60,22 @@ describe("envelope encryption", () => {
     }
   });
 
-  it("wraps and unwraps a data key with the local KEK", async () => {
+  it("wraps and unwraps a data key with the local KEK and returns its key version", async () => {
     const w = new LocalKeyWrapper(newDataKey());
     const dek = newDataKey();
-    expect((await w.unwrap(await w.wrap(dek), 1)).equals(dek)).toBe(true);
+    const { wrapped, keyVersion } = await w.wrap(dek, { userId: "u1" });
+    expect(keyVersion).toBe(1);
+    expect(
+      (await w.unwrap(wrapped, keyVersion, { userId: "u1" })).equals(dek),
+    ).toBe(true);
+  });
+  it("binds a locally wrapped data key to its user", async () => {
+    const w = new LocalKeyWrapper(newDataKey());
+    const { wrapped, keyVersion } = await w.wrap(newDataKey(), {
+      userId: "u1",
+    });
+    await expect(
+      w.unwrap(wrapped, keyVersion, { userId: "u2" }),
+    ).rejects.toThrow(DecryptError);
   });
 });

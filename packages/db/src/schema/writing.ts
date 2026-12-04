@@ -8,6 +8,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { bytea, createdAt, id, updatedAt } from "./columns.ts";
 import { user, workspace } from "./identity.ts";
+import { ownRows } from "./rls.ts";
 
 export const genre = pgEnum("genre", [
   "script",
@@ -44,14 +45,18 @@ const owner = () => ({
     .references(() => workspace.id, { onDelete: "cascade" }),
 });
 
-export const book = pgTable("book", {
-  id: id(),
-  ...owner(),
-  titleEnc: bytea("title_enc").notNull(),
-  genre: genre("genre").notNull().default("novel_chapter"),
-  createdAt: createdAt(),
-  updatedAt: updatedAt(),
-});
+export const book = pgTable(
+  "book",
+  {
+    id: id(),
+    ...owner(),
+    titleEnc: bytea("title_enc").notNull(),
+    genre: genre("genre").notNull().default("novel_chapter"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [ownRows("book", t.userId)],
+);
 
 export const document = pgTable(
   "document",
@@ -69,7 +74,10 @@ export const document = pgTable(
     updatedAt: updatedAt(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },
-  (t) => [index("document_user_updated_idx").on(t.userId, t.updatedAt)],
+  (t) => [
+    index("document_user_updated_idx").on(t.userId, t.updatedAt),
+    ownRows("document", t.userId),
+  ],
 );
 
 export const revision = pgTable(
@@ -89,5 +97,8 @@ export const revision = pgTable(
     wordCount: integer("word_count").notNull(),
     createdAt: createdAt(),
   },
-  (t) => [index("revision_document_idx").on(t.documentId, t.number)],
+  (t) => [
+    index("revision_document_idx").on(t.documentId, t.number),
+    ownRows("revision", t.userId),
+  ],
 );

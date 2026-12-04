@@ -1,0 +1,239 @@
+{
+  "pbtResults": {
+    "1.4 Write the property test for per-user isolation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796387194081
+    },
+    "1.6 Write the property test for one unwrap per request": {
+      "status": "passed",
+      "lastRunTimestamp": 1796385893932
+    },
+    "1.7 Write the property test for paging": {
+      "status": "passed",
+      "lastRunTimestamp": 1796386115080
+    },
+    "1.5 Write the property test for the Writer_Text round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796386236507
+    },
+    "2.4 Write the property test for profile versions and skill-state uniqueness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796388616080
+    }
+  },
+  "executionHistory": {
+    "1.1 Add RLS policies to the existing tables and the role, grant and FORCE migration": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796383684491
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796384146207
+      }
+    ],
+    "1.2 Change the KeyWrapper signature and add `KmsKeyWrapper` and wrapper selection": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796384146915
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796384542356
+      }
+    ],
+    "1.3 Build `db.forUser`, `withSystem`, the field codec, the per-request key source and the first repository": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796384552661
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385164285
+      }
+    ],
+    "1.4 Write the property test for per-user isolation": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385175298
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385761187
+      }
+    ],
+    "1.5 Write the property test for the Writer_Text round trip": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385762075
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796386259305
+      }
+    ],
+    "1.6 Write the property test for one unwrap per request": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385764185
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796386260022
+      }
+    ],
+    "1.7 Write the property test for paging": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796385764294
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796386260341
+      }
+    ],
+    "1. Prove RLS, the app role, `db.forUser` and KMS envelope encryption end to end": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796386260462
+      }
+    ],
+    "2.1 Add the new tables and columns": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796386273942
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387275941
+      }
+    ],
+    "3.1 Create the ProseMirror schema, validator and word count": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387282239
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387613303
+      }
+    ],
+    "2.2 Add schema catalog tests, the additive-migration check and regenerate the data-model doc": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387622777
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388406059
+      }
+    ],
+    "2.3 Add the repositories for the new tables": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387622984
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388406220
+      }
+    ],
+    "3.2 Write the Yjs converter": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796387623168
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388406919
+      }
+    ],
+    "2.4 Write the property test for profile versions and skill-state uniqueness": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388412337
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390007633
+      }
+    ],
+    "2.5 Enforce that queries live only in the repository": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388414821
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390008576
+      }
+    ],
+    "3.3 Write the property test for the document schema": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796388414928
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390009388
+      }
+    ],
+    "2. Complete the core data model": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390008682
+      }
+    ],
+    "3. Add the shared document schema": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390009486
+      }
+    ],
+    "4. CHECKPOINT A: data layer, isolation, encryption and document schema": [
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390018250
+      },
+      {
+        "executionId": "47b9eb09-421d-48ce-bcb4-3f81b93349a9",
+        "chatSessionId": "sess_dcc4dc11-fa1d-4f71-9fd3-7dea39ec4370",
+        "timestamp": 1796390229514
+      }
+    ]
+  }
+}
