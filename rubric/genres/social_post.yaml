@@ -1,0 +1,56 @@
+# Social posts (X, LinkedIn, Instagram captions): one point, said fast, inside the
+# platform's limit. Short lines, fragments and hashtags are part of the form.
+# Starter pack; spec 03a tunes it with the evals. Every active rule is listed on purpose.
+genre: social_post
+version: 1
+rules:
+  # idea
+  one-real-idea: { strictness: strict }
+  back-the-claim: { strictness: gentle }
+  end-on-the-point: { strictness: normal }
+  # specificity
+  name-the-thing: { strictness: strict }
+  show-an-example: { strictness: normal }
+  commit-or-cut-the-hedge: { strictness: strict }
+  # repetition
+  say-it-once: { strictness: strict }
+  vary-the-echo: { strictness: gentle }
+  one-word-one-meaning: { strictness: strict }
+  # reader
+  write-for-the-reader: { strictness: strict }
+  explain-the-term: { strictness: normal }
+  ask-plainly: { strictness: normal }
+  # readability
+  one-idea-per-sentence: { strictness: normal }
+  say-who-did-it: { strictness: normal }
+  cut-the-padding: { strictness: strict }
+  # correctness
+  than-then: { strictness: normal }
+  article-before-singular: { strictness: normal }
+  no-the-for-general: { strictness: normal }
+  verb-without-preposition: { strictness: normal }
+  since-or-for: { strictness: normal }
+  fixed-preposition: { strictness: normal }
+  state-verbs: { strictness: normal }
+  keep-the-tense: { strictness: normal }
+  finished-time-simple-past: { strictness: normal }
+  subject-verb-agreement: { strictness: normal }
+  each-and-one-of: { strictness: normal }
+  uncountable-noun: { strictness: normal }
+  fewer-or-less: { strictness: gentle }
+  question-word-order: { strictness: normal }
+  question-inside-sentence: { strictness: normal }
+  one-comparison-word: { strictness: normal }
+  modal-plain-verb: { strictness: normal }
+  its-or-it-is: { strictness: normal }
+  comma-joins-sentences: { strictness: gentle }
+allow:
+  - Sentence fragments and one-line paragraphs.
+  - Hashtags, mentions and emoji.
+  - Line breaks used for rhythm.
+  - Starting a sentence with And, But or So.
+limits:
+  max_chars_by_platform:
+    x: 280
+    linkedin: 3000
+    instagram: 2200

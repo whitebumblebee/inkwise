@@ -5,8 +5,9 @@ import {
   acceptModelSuggestions,
   ModelSuggestion,
 } from "@inkwise/core/contracts";
-import { loadRubric, type Rubric } from "@inkwise/core/rubric";
+import { activeRuleIds, loadRubric, type Rubric } from "@inkwise/core/rubric";
 import type { Gateway, RunResult } from "../gateway.ts";
+import type { PromptPart } from "../provider.ts";
 import {
   dataBlock,
   loadPrompt,
@@ -53,7 +54,9 @@ const JSON_SCHEMA = {
   required: ["suggestions"],
 };
 
-const ROOT = resolve(import.meta.dirname, "../../../..");
+// The repo root, resolved on call, not at import: bundlers (Next's Turbopack) leave
+// `import.meta.dirname` undefined, and the web app imports `@inkwise/ai`.
+const repoRoot = (): string => resolve(import.meta.dirname, "../../../..");
 
 export interface GrammarRoute {
   prompt: PromptFile;
@@ -64,6 +67,8 @@ export interface GrammarRoute {
     genre: string;
     userId: string | null;
     model: string;
+    /** True when the writer picked the model in settings; evals pass the model under test without it. */
+    userChoice?: boolean;
   }): Promise<{
     result: RunResult<z.infer<typeof GrammarOutput>>;
     suggestions: ModelSuggestion[];
@@ -72,17 +77,25 @@ export interface GrammarRoute {
 
 export function grammarRoute(
   gateway: Gateway,
-  opts: { promptVersion?: number; nonce?: () => string } = {},
+  opts: {
+    promptVersion?: number;
+    nonce?: () => string;
+    /** Defaults to the repo's rubric/. Tests point it at a temp copy. */
+    rubricDir?: string;
+  } = {},
 ): GrammarRoute {
   const prompt = loadPrompt(
-    resolve(ROOT, "prompts"),
+    resolve(repoRoot(), "prompts"),
     "grammar",
     opts.promptVersion ?? 1,
   );
-  const rubric = loadRubric(resolve(ROOT, "rubric"));
+  const rubric = loadRubric(opts.rubricDir ?? resolve(repoRoot(), "rubric"));
   const version = promptVersion(prompt, rubric.hash);
+  // Active (not retired) correctness rules only: the prompt lists them and acceptance
+  // drops any other rule id (Requirement 11.6).
+  const active = activeRuleIds(rubric);
   const rules = [...rubric.rules.values()].filter(
-    (r) => r.category === "correctness" && !r.retired,
+    (r) => r.category === "correctness" && active.has(r.id),
   );
   const ruleIds = new Set(rules.map((r) => r.id));
   // Rendered once and sorted, so the prefix is byte-identical across calls (prefix caching).
@@ -91,25 +104,42 @@ export function grammarRoute(
     .map((r) => `- ${r.id}: ${r.means} Signs: ${r.signs.join(" ")}`)
     .join("\n");
   const nonce = opts.nonce ?? (() => randomBytes(4).toString("hex"));
+  // The template (unchanged, so its lock hash is too) split into one section per part.
+  // The sections concatenate to the template, so the parts' text joined is byte-identical
+  // to rendering the whole template at once.
+  const [rubricSection, genreSection, targetSection] = templateSections(
+    prompt.template,
+    ["rules", "genre", "target"],
+  ) as [string, string, string];
+  const rubricPart: PromptPart = {
+    kind: "rubric",
+    text: render(rubricSection, { rules: rulesText }),
+  };
 
   return {
     prompt,
     rubric,
     version,
-    async run({ target, genre, userId, model }) {
-      // The template puts the target last, so everything before it is a stable prefix.
-      const text = render(prompt.template, {
-        rules: rulesText,
-        genre,
-        target: dataBlock("target", nonce(), target),
-      });
+    async run({ target, genre, userId, model, userChoice }) {
+      // Stable first (prefix caching): system, rubric, genre; the target last.
+      const parts: PromptPart[] = [
+        { kind: "system", text: prompt.system },
+        rubricPart,
+        { kind: "genre", text: render(genreSection, { genre }) },
+        {
+          kind: "target",
+          text: render(targetSection, {
+            target: dataBlock("target", nonce(), target),
+          }),
+        },
+      ];
       const result = await gateway.run({
         route: "grammar",
         userId,
         model,
+        ...(userChoice ? { userChoice } : {}),
         promptVersion: version,
-        system: prompt.system,
-        parts: [text],
+        parts,
         schema: GrammarOutput,
         jsonSchema: JSON_SCHEMA,
         thinking: prompt.meta.thinking,
@@ -123,4 +153,30 @@ export function grammarRoute(
       return { result, suggestions };
     },
   };
+}
+
+/**
+ * Splits a template into consecutive sections, one per placeholder, in order. Each section
+ * runs from the end of the previous one through its placeholder and the newlines after it
+ * (so the next section starts with its label); the last runs to the end. The sections concatenate back to the template exactly.
+ */
+export function templateSections(
+  template: string,
+  placeholders: readonly string[],
+): string[] {
+  const sections: string[] = [];
+  let start = 0;
+  placeholders.forEach((name, i) => {
+    const token = `{{${name}}}`;
+    const at = template.indexOf(token, start);
+    if (at < 0) {
+      throw new Error(`template has no {{${name}}} after the previous section`);
+    }
+    let end = at + token.length;
+    if (i === placeholders.length - 1) end = template.length;
+    else while (template[end] === "\n") end++;
+    sections.push(template.slice(start, end));
+    start = end;
+  });
+  return sections;
 }

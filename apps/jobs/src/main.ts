@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import * as Sentry from "@sentry/node";
-import { SENTRY_DATA_COLLECTION, scrubEvent } from "@inkwise/core/observability";
+import { SENTRY_DATA_COLLECTION, createLogger, scrubEvent } from "@inkwise/core/observability";
+const log = createLogger();
 
 /**
  * Inkwise jobs service. Called only by Cloud Tasks (/tasks/*) and Cloud Scheduler (/cron/*)
@@ -41,13 +42,13 @@ const server = createServer(async (req, res) => {
     await handler(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"));
     res.writeHead(204).end();
   } catch (error) {
-    // 5xx makes Cloud Tasks retry with its queue's backoff. Log the job name only.
+    // 5xx makes Cloud Tasks retry with its queue's backoff. Log the job name and error type only.
     Sentry.captureException(error);
-    console.error(JSON.stringify({ msg: "job failed", job: url.pathname }));
+    log.error("job_failed", { job: url.pathname }, error);
     res.writeHead(500).end();
   }
 });
 
 const port = Number(process.env.PORT ?? 8081);
-server.listen(port, "0.0.0.0", () => console.log(JSON.stringify({ msg: "jobs listening", port })));
+server.listen(port, "0.0.0.0", () => console.log("jobs listening"));
 process.on("SIGTERM", () => server.close(() => process.exit(0)));

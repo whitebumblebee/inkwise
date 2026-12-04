@@ -11,7 +11,9 @@
     "./crypto": "./src/crypto/index.ts",
     "./doc": "./src/doc/index.ts",
     "./crypto/fake-kms": "./src/crypto/fake-kms.ts",
-    "./observability": "./src/observability/sentry.ts"
+    "./observability": "./src/observability/index.ts",
+    "./signup": "./src/signup/index.ts",
+    "./auth": "./src/auth/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

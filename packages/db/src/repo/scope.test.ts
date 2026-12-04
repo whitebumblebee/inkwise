@@ -131,6 +131,7 @@ const SCHEMA_IMPORT_ALLOWED_FILES = new Set([
   "packages/db/src/docs.ts", // generates docs/data-model.md from the definitions
   "packages/db/src/docs.test.ts",
   "packages/db/src/migrations.rls.test.ts", // checks every table has its policies
+  "packages/db/src/registry-sync.ts", // owner-role writes to the global rule and genre_pack tables (no user data)
   "packages/db/drizzle.config.ts", // drizzle-kit reads the schema to generate migrations
 ]);
 const schemaImportAllowed = (rel: string) =>

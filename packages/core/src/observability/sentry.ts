@@ -5,6 +5,7 @@
  * dataCollection"). Any of those can contain a writer's draft, so every category is off.
  * No Sentry import here, so this stays framework-free and testable.
  */
+import { safeErrorType, summarizeError } from "./logger.ts";
 export const SENTRY_DATA_COLLECTION = {
   userInfo: false,
   cookies: false,
@@ -36,6 +37,7 @@ interface EventLike {
   contexts?: Record<string, unknown>;
   exception?: {
     values?: {
+      type?: string;
       value?: string;
       stacktrace?: {
         frames?: {
@@ -49,14 +51,42 @@ interface EventLike {
   };
 }
 
+/** The part of Sentry's `EventHint` the scrubber reads. */
+export interface EventHintLike {
+  originalException?: unknown;
+}
+
 const MAX_MESSAGE = 200;
+const MAX_CAUSES = 5; // Sentry linkedErrors' default limit.
+
+/** The captured error followed by its `cause` chain, as Sentry's linkedErrors walks it. */
+function causeChain(err: unknown): unknown[] {
+  const chain: unknown[] = [];
+  let current = err;
+  while (
+    current instanceof Error &&
+    chain.length <= MAX_CAUSES &&
+    !chain.includes(current)
+  ) {
+    chain.push(current);
+    current = (current as { cause?: unknown }).cause;
+  }
+  return chain;
+}
 
 /**
  * Last line of defence in beforeSend: drops request bodies, breadcrumb payloads, extras,
- * frame variables and source context, strips query strings, and truncates messages.
- * Error messages in Inkwise never contain text by rule; truncation limits the damage if one does.
+ * frame variables and source context, strips query strings, and truncates `message`
+ * (only literal messages are captured, e.g. "usage_event write failed").
+ * Every exception message is replaced by `<type>:<code>` (Requirement 19.2), the same
+ * summary the logger writes; the code comes from the original error in `hint`, so pass the
+ * hint through: `beforeSend: (event, hint) => scrubEvent(event, hint)`. Without it the
+ * code is `unknown`.
  */
-export function scrubEvent<T extends EventLike>(event: T): T {
+export function scrubEvent<T extends EventLike>(
+  event: T,
+  hint?: EventHintLike,
+): T {
   if (event.request) {
     delete event.request.data;
     delete event.request.query_string;
@@ -84,8 +114,21 @@ export function scrubEvent<T extends EventLike>(event: T): T {
   event.breadcrumbs = (event.breadcrumbs ?? [])
     .filter((b) => b.category !== "ui.input" && b.category !== "console")
     .map(({ category }) => ({ ...(category ? { category } : {}) }));
-  for (const value of event.exception?.values ?? []) {
-    if (value.value) value.value = value.value.slice(0, MAX_MESSAGE);
+  // linkedErrors puts the root cause first and the captured error last, so the chain
+  // (captured error first) pairs with the values from the end. A pairing is used only when
+  // the class names agree; otherwise the code is `unknown`.
+  const values = event.exception?.values ?? [];
+  const chain = causeChain(hint?.originalException);
+  values.forEach((value, i) => {
+    const err = chain[values.length - 1 - i];
+    const code =
+      err instanceof Error && err.name === value.type
+        ? (err as { code?: unknown }).code
+        : undefined;
+    value.type = safeErrorType(value.type);
+    value.value = summarizeError(value.type, code);
+  });
+  for (const value of values) {
     for (const frame of value.stacktrace?.frames ?? []) {
       delete frame.vars;
       delete frame.context_line;

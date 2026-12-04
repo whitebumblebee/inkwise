@@ -31,5 +31,48 @@ export type { Book, BooksRepo } from "./books.ts";
 export type { Revision, RevisionsRepo } from "./revisions.ts";
 export type { StoredSuggestion, SuggestionsRepo } from "./suggestions.ts";
 export type { ProfileInput, ProfilesRepo, WriterProfile } from "./profiles.ts";
-export { isHelpState, type SkillState, type SkillStateInput, type SkillStatesRepo } from "./skill-states.ts";
+export {
+  isHelpState,
+  type SkillState,
+  type SkillStateInput,
+  type SkillStatesRepo,
+} from "./skill-states.ts";
 export type { UsageEventRow, UsageReadRepo } from "./usage-read.ts";
+export {
+  deleteAccount,
+  type AccountRepo,
+  type AccountSummary,
+  type DeletionResult,
+} from "./account.ts";
+export {
+  PgBudgetStore,
+  STALE_AFTER_MS,
+  type BudgetCapsLike,
+  type BudgetEnv,
+  type BudgetReserveRequest,
+  type BudgetScope,
+  type PgBudgetStoreDeps,
+  type PgReservation,
+} from "./budget.ts";
+export {
+  PgUsageSink,
+  usageSummary,
+  type UsageEnv,
+  type UsageEventLike,
+  type UsageStatusLike,
+  type UsageSummaryRow,
+} from "./usage.ts";
+export { connect } from "./connect.ts";
+export {
+  authRepo,
+  MagicLinkRateLimited,
+  sessionTokenHash,
+  type AuthAccount,
+  type AuthAccountInput,
+  type AuthRepo,
+  type AuthRepoDeps,
+  type AuthSession,
+  type AuthUser,
+  type AuthVerificationToken,
+  type CreateUserInput,
+} from "./auth.ts";

@@ -14,12 +14,15 @@
     "migrate": "tsx src/migrate.ts",
     "docs": "tsx src/docs.ts",
     "seed": "tsx src/seed/cli.ts",
+    "registry:sync": "tsx src/registry-sync-cli.ts",
+    "usage:summary": "tsx src/usage-summary-cli.ts",
     "build:migrate": "node ../../scripts/build-node-service.mjs src/migrate.ts dist/migrate.js"
   },
   "dependencies": {
     "@inkwise/core": "workspace:*",
     "drizzle-orm": "0.45.4",
-    "pg": "8.23.1"
+    "pg": "8.23.1",
+    "yjs": "13.6.33"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.0",

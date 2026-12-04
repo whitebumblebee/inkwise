@@ -11,7 +11,10 @@ import { migrationsFolder } from "./pglite.ts";
 
 /** One SQL connection a test can drive directly: PGlite or a single pg.Client. */
 export interface SqlClient {
-  query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<{ rows: T[] }>;
+  query<T = Record<string, unknown>>(
+    text: string,
+    params?: unknown[],
+  ): Promise<{ rows: T[] }>;
 }
 
 export interface TestPg extends SqlClient {
@@ -20,6 +23,8 @@ export interface TestPg extends SqlClient {
   exec(text: string): Promise<void>;
   /** Drizzle on the same single connection, so SET ROLE applies to it too. */
   db: Database;
+  /** Postgres only: the throwaway database's URL, so a test can open a pool on it. */
+  url?: string;
   close(): Promise<void>;
 }
 
@@ -30,7 +35,10 @@ export interface TestPg extends SqlClient {
  * to `inkwise_app` with SET ROLE / SET LOCAL ROLE so row-level security really applies.
  */
 export async function testPg(
-  opts: { migrationsFolder?: string; env?: { DATABASE_URL_TEST?: string } } = {},
+  opts: {
+    migrationsFolder?: string;
+    env?: { DATABASE_URL_TEST?: string };
+  } = {},
 ): Promise<TestPg> {
   const folder = opts.migrationsFolder ?? migrationsFolder;
   const url = (opts.env ?? process.env).DATABASE_URL_TEST;
@@ -40,8 +48,9 @@ export async function testPg(
     await migratePglite(db, { migrationsFolder: folder });
     return {
       kind: "pglite",
-      query: async <T>(text: string, params?: unknown[]) =>
-        ({ rows: (await client.query<T>(text, params)).rows }),
+      query: async <T>(text: string, params?: unknown[]) => ({
+        rows: (await client.query<T>(text, params)).rows,
+      }),
       exec: async (text) => {
         await client.exec(text);
       },
@@ -64,12 +73,14 @@ export async function testPg(
     await migratePg(db, { migrationsFolder: folder });
     return {
       kind: "postgres",
-      query: async <T>(text: string, params?: unknown[]) =>
-        ({ rows: (await client.query(text, params)).rows as T[] }),
+      query: async <T>(text: string, params?: unknown[]) => ({
+        rows: (await client.query(text, params)).rows as T[],
+      }),
       exec: async (text) => {
         await client.query(text);
       },
       db: db as unknown as Database,
+      url: target.toString(),
       close: async () => {
         await client.end();
         await admin.query(`drop database if exists ${name} with (force)`);

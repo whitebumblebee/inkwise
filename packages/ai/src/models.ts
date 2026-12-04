@@ -23,9 +23,16 @@ export interface ModelInfo {
   id: string;
   provider: Provider;
   label: string;
-  price: { input: number; cachedInput: number; output: number; batchDiscount: number };
+  price: {
+    input: number;
+    cachedInput: number;
+    output: number;
+    batchDiscount: number;
+  };
   thinkingLevels: readonly ThinkingLevel[];
-  offeredFor: Partial<Record<Route, { promptVersion: string; evalResult: string }>>;
+  offeredFor: Partial<
+    Record<Route, { promptVersion: string; evalResult: string }>
+  >;
 }
 
 export const MODELS = {
@@ -62,7 +69,18 @@ export class UnknownModelError extends Error {
   }
 }
 
+/**
+ * Whether a writer may pick this model for the route. Only a writer's choice is checked
+ * against `offeredFor` (`RunRequest.userChoice`); evals run the model under test and
+ * system calls use the route's configured model, so neither needs an entry here.
+ */
+export function isOffered(model: ModelInfo, route: Route): boolean {
+  return model.offeredFor[route] !== undefined;
+}
+
 /** Models a writer can choose for a route. Empty until a model passes that route's eval. */
 export function modelsOfferedFor(route: Route): ModelInfo[] {
-  return Object.values(MODELS as Record<string, ModelInfo>).filter((m) => m.offeredFor[route]);
+  return Object.values(MODELS as Record<string, ModelInfo>).filter((m) =>
+    isOffered(m, route),
+  );
 }

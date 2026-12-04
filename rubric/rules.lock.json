@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "rules": {
+    "article-before-singular": {
+      "status": "active"
+    },
+    "ask-plainly": {
+      "status": "active"
+    },
+    "back-the-claim": {
+      "status": "active"
+    },
+    "comma-joins-sentences": {
+      "status": "active"
+    },
+    "commit-or-cut-the-hedge": {
+      "status": "active"
+    },
+    "cut-the-padding": {
+      "status": "active"
+    },
+    "each-and-one-of": {
+      "status": "active"
+    },
+    "end-on-the-point": {
+      "status": "active"
+    },
+    "explain-the-term": {
+      "status": "active"
+    },
+    "fewer-or-less": {
+      "status": "active"
+    },
+    "finished-time-simple-past": {
+      "status": "active"
+    },
+    "fixed-preposition": {
+      "status": "active"
+    },
+    "its-or-it-is": {
+      "status": "active"
+    },
+    "keep-the-tense": {
+      "status": "active"
+    },
+    "modal-plain-verb": {
+      "status": "active"
+    },
+    "name-the-thing": {
+      "status": "active"
+    },
+    "no-the-for-general": {
+      "status": "active"
+    },
+    "one-comparison-word": {
+      "status": "active"
+    },
+    "one-idea-per-sentence": {
+      "status": "active"
+    },
+    "one-real-idea": {
+      "status": "active"
+    },
+    "one-word-one-meaning": {
+      "status": "active"
+    },
+    "question-inside-sentence": {
+      "status": "active"
+    },
+    "question-word-order": {
+      "status": "active"
+    },
+    "say-it-once": {
+      "status": "active"
+    },
+    "say-who-did-it": {
+      "status": "active"
+    },
+    "show-an-example": {
+      "status": "active"
+    },
+    "since-or-for": {
+      "status": "active"
+    },
+    "state-verbs": {
+      "status": "active"
+    },
+    "subject-verb-agreement": {
+      "status": "active"
+    },
+    "than-then": {
+      "status": "active"
+    },
+    "uncountable-noun": {
+      "status": "active"
+    },
+    "vary-the-echo": {
+      "status": "active"
+    },
+    "verb-without-preposition": {
+      "status": "active"
+    },
+    "write-for-the-reader": {
+      "status": "active"
+    }
+  }
+}

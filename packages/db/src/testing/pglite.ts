@@ -26,6 +26,11 @@ export function migrationsUpTo(n: number): string {
   return dir;
 }
 
+/** Drizzle (with the schema) on an existing PGlite client, migrated or not. */
+export function pgliteDb(client: PGlite) {
+  return drizzle({ client, schema });
+}
+
 /** A fresh PGlite database with every migration applied, and a Drizzle handle on it. */
 export async function migratedPglite(folder = migrationsFolder) {
   const client = new PGlite();

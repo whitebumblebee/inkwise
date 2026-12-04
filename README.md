@@ -1,5 +1,7 @@
 # Inkwise
 
+![Inkwise — Own your ink. Skip the slop.](./docs/assets/inkwise-poster.jpg)
+
 **Own your ink. Skip the slop.**
 
 Inkwise is an offline-first AI writing editor that helps you write clear, correct English anyone can understand — while teaching you the rules of the language and keeping your voice unmistakably yours.

@@ -1,7 +1,9 @@
 # The Inkwise rubric. Source of truth for every check, lesson and card.
 # Written in our own words. Rule ids are permanent: retire, never delete or reuse.
-# Session 0 seeds one rule per category so the schema test and sample eval have data;
-# spec 01 writes the full rubric (including the ESL correctness set).
+# Order matters only for new rules: append them at the end (tests point at rules.<index>).
+# Lessons teach the rule and point at the fix; they never rewrite the writer's sentence.
+# Every example is original. `esl: true` marks mistakes common among writers whose first
+# language isn't English (Indian English in particular).
 version: 1
 rules:
   - id: one-real-idea
@@ -90,3 +92,447 @@ rules:
     examples:
       - before: It got more comments then my last ten videos.
         after: It got more comments than my last ten videos.
+  # ---- idea ----------------------------------------------------------------
+
+  - id: back-the-claim
+    title: Back the claim
+    category: idea
+    means: A claim the reader might doubt needs the writer's reason, example or evidence next to it. Without one, the reader only has the writer's word.
+    signs:
+      - A strong claim with no reason, example or source after it.
+      - Words such as "obviously" or "everyone knows" standing in for a reason.
+    explain: You state this as true but don't show why, so a reader who doubts it has nothing to go on.
+    lesson: Ask what made you believe this, and put that next to the claim. {quote} asks the reader to take your word for it.
+    core: true
+    examples:
+      - before: Short videos are obviously the best way to grow a channel.
+        after: Short videos grew my channel fastest. My three shorts last month brought more subscribers than my two long videos.
+
+  - id: end-on-the-point
+    title: End on the point
+    category: idea
+    means: The ending is what the reader remembers. It should leave them with what the piece adds up to, not trail off into a new topic or a list of everything said.
+    signs:
+      - The last paragraph opens a new topic.
+      - The ending stops after the last detail without saying what it means.
+      - A closing line such as "anyway, that's all" with no conclusion.
+    explain: This ending doesn't tell the reader what it all adds up to, so the point you made earlier fades.
+    lesson: Reread your opening and ask what the reader should think now that they've finished. {quote} ends before saying it.
+    core: false
+    examples:
+      - before: All three apps are free and work offline. Anyway, that's all for today, and maybe next time I'll talk about cameras.
+        after: All three apps are free and work offline, so you can try each one before you spend anything.
+
+  # ---- specificity ---------------------------------------------------------
+
+  - id: show-an-example
+    title: Show one example
+    category: specificity
+    means: A general statement lands when one concrete case stands behind it, taken from what the writer saw, did or knows.
+    signs:
+      - Several general sentences in a row with no case, name, number or scene.
+      - Vague words such as "things", "stuff", "aspects" or "various factors".
+    explain: The reader gets the general idea but has nothing to picture.
+    lesson: Pick one real case you know and put it next to this. Only you have it. {quote} stays general.
+    core: true
+    examples:
+      - before: There are various things that make remote work hard.
+        after: Remote work is hard when your team is five hours ahead and every meeting lands at dinner.
+
+  - id: commit-or-cut-the-hedge
+    title: Commit, or say what you doubt
+    category: specificity
+    means: Hedges such as "kind of", "somewhat" and "I think maybe" soften a point until it says little. Keep a hedge only where the doubt is real, and then say what the doubt is.
+    signs:
+      - Two or more hedges in one sentence.
+      - A hedge in front of a claim the rest of the passage clearly believes.
+    explain: With this much hedging, the reader can't tell how sure you are.
+    lesson: Decide how sure you are. If you're sure, drop the hedge; if you're not, name what you're unsure about. {quote} hedges.
+    core: false
+    examples:
+      - before: I kind of think this is maybe the best phone for students.
+        after: I think this is the best phone for students.
+
+  # ---- repetition ----------------------------------------------------------
+
+  - id: vary-the-echo
+    title: Watch for the echo
+    category: repetition
+    means: A noticeable word used again within a sentence or two draws attention to itself. Exact technical terms are the exception; keep those the same every time.
+    signs:
+      - The same uncommon word in two neighbouring sentences.
+      - Two sentences in a row that start with the same words by accident.
+    explain: The repeated word echoes, and the echo pulls attention away from what you're saying.
+    lesson: Keep the word where it matters most. In the other place, a pronoun or a different sentence shape usually works. {quote} echoes a word from just before.
+    core: false
+    examples:
+      - before: The trailer was stunning. The stunning shots of the coast made me book a ticket.
+        after: The trailer was stunning. Its shots of the coast made me book a ticket.
+
+  - id: one-word-one-meaning
+    title: Drop the word that repeats the meaning
+    category: repetition
+    means: Some word pairs say the same thing twice, because one word already carries the meaning. Common ones are a verb of going back followed by "back", "repeat again", "each and every" and "future plans".
+    signs:
+      - '"return back", "revert back" or "go back again".'
+      - '"again" after a verb that already means doing it again, such as repeat or restart.'
+      - Two words joined by "and" that mean the same thing.
+    explain: One of these words already says it, so the other adds length and nothing else.
+    lesson: Check which word already carries the meaning, and drop the other. In {quote}, two words say the same thing.
+    core: true
+    esl: true
+    examples:
+      - before: I will return back to this topic in the next video.
+        after: I will return to this topic in the next video.
+      - before: Can you repeat the steps again?
+        after: Can you repeat the steps?
+
+  # ---- reader --------------------------------------------------------------
+
+  - id: explain-the-term
+    title: Explain the term
+    category: reader
+    means: A term the reader may not know needs a few words of explanation the first time it appears, or a plainer word in its place.
+    signs:
+      - An acronym with no expansion on first use.
+      - Team or industry jargon in writing meant for people outside it.
+    explain: A reader who doesn't know this term has to stop, guess or look it up.
+    lesson: Ask whether your reader would know this term. If not, explain it in a few words on first use, or choose a plainer one. {quote} may lose them.
+    core: true
+    examples:
+      - before: We cut the TTFB in half last sprint.
+        after: We halved the time before the first byte of a page reaches the browser.
+
+  - id: ask-plainly
+    title: Ask for exactly what you need
+    category: reader
+    means: A request works when the reader knows what to do and, if it matters, by when. Stock phrases such as "do the needful" or "kindly revert" leave the action to the reader's guess.
+    signs:
+      - '"do the needful", "needful action" or "kindly revert" in place of the action.'
+      - A request with no action, no owner or no date.
+    explain: The reader can't tell what you want them to do, so they may do nothing or the wrong thing.
+    lesson: Name the action you want, and the date if there is one. {quote} leaves the reader to guess the action.
+    core: true
+    esl: true
+    examples:
+      - before: Please check the attached invoice and do the needful.
+        after: Please check the attached invoice and pay it.
+
+  # ---- readability ---------------------------------------------------------
+
+  - id: say-who-did-it
+    title: Say who did it
+    category: readability
+    means: A sentence is easier to follow when whoever acts comes first and does the action. Passive voice hides the actor; keep it for when the actor is unknown or doesn't matter.
+    signs:
+      - '"was decided", "has been done" or "mistakes were made" with no one doing them.'
+      - The actor arriving at the end of a long sentence after "by".
+    explain: The reader has to work out who did this, or can't tell at all.
+    lesson: Find who did the action and make them the subject. If you don't know who did it, the passive is fine. {quote} hides who acted.
+    core: false
+    examples:
+      - before: The decision to delay the launch was made by the team.
+        after: The team decided to delay the launch.
+
+  - id: cut-the-padding
+    title: Cut the padding
+    category: readability
+    means: Phrases such as "in order to", "due to the fact that", "at this point in time" and "it is important to note that" spend many words to say little.
+    signs:
+      - A long phrase that one plain word could replace.
+      - An opening such as "It is worth mentioning that" before the actual point.
+    explain: These extra words slow the reader down without adding meaning.
+    lesson: Read the sentence without the phrase. If it still means the same, cut the phrase or use one plain word. {quote} pads the sentence.
+    core: true
+    examples:
+      - before: Due to the fact that it rained, we cancelled the shoot.
+        after: Because it rained, we cancelled the shoot.
+
+  # ---- correctness ---------------------------------------------------------
+
+  - id: article-before-singular
+    title: A, an or the before a singular noun
+    category: correctness
+    means: A singular countable noun needs a small word in front of it, such as "a", "an", "the", "my" or "this". "A" or "an" introduces one of many; "the" points to one the reader already knows. "An" goes before a vowel sound.
+    signs:
+      - A singular countable noun with nothing before it, as in "she is teacher".
+      - '"a" before a vowel sound, or "an" before a consonant sound.'
+    explain: This singular noun needs a small word in front of it to read as natural English.
+    lesson: Ask whether the reader knows which one you mean. If not, it takes "a" or "an"; if they do, "the". Check the noun in {quote}.
+    core: true
+    esl: true
+    examples:
+      - before: She works as nurse in a hospital in Pune.
+        after: She works as a nurse in a hospital in Pune.
+      - before: I bought an new laptop for editing.
+        after: I bought a new laptop for editing.
+
+  - id: no-the-for-general
+    title: No "the" for things in general
+    category: correctness
+    means: When a plural or uncountable noun means the thing in general, it takes no "the". "The" is for a specific one the reader can identify.
+    signs:
+      - '"the" before an abstract noun used in general, as in "the honesty matters".'
+      - '"the" before a plural that means all of them in general.'
+    explain: You mean this in general here, and English doesn't put "the" before a noun used in general.
+    lesson: Ask whether you mean one specific thing the reader can point to. If you mean it in general, the noun in {quote} doesn't need "the".
+    core: true
+    esl: true
+    examples:
+      - before: The patience is the most useful skill for a new teacher.
+        after: Patience is the most useful skill for a new teacher.
+
+  - id: verb-without-preposition
+    title: Verbs that take no preposition
+    category: correctness
+    means: Some verbs take their object directly, with nothing in between. Discuss, explain, describe, emphasise, mention, request and order are common ones.
+    signs:
+      - '"discuss about", "explain about", "describe about", "mention about" or "emphasise on".'
+      - '"request for" or "order for" straight after the verb (the noun "a request for" is fine).'
+    explain: This verb takes its object directly, so the preposition after it isn't needed.
+    lesson: Some verbs take their object directly. In {quote}, the verb has an extra preposition after it.
+    core: true
+    esl: true
+    examples:
+      - before: Let's discuss about the budget on Monday.
+        after: Let's discuss the budget on Monday.
+      - before: The manager requested for an update.
+        after: The manager requested an update.
+
+  - id: since-or-for
+    title: Since or for
+    category: correctness
+    means: '"Since" names the moment something started (since 2020, since Monday). "For" names how long it has lasted (for two years). Both usually go with "have been" or "have done".'
+    signs:
+      - '"since" followed by a length of time, as in "since two years".'
+      - '"for" followed by a starting point, as in "for 2021".'
+    explain: '"Since" needs a starting point and "for" needs a length of time; this sentence uses one in the place of the other.'
+    lesson: Ask whether you're naming a starting point or a length of time. {quote} uses the word for the other one.
+    core: true
+    esl: true
+    examples:
+      - before: I have been making videos since three years.
+        after: I have been making videos for three years.
+
+  - id: fixed-preposition
+    title: The preposition that belongs to the word
+    category: correctness
+    means: Many words come with a fixed preposition that is learnt word by word, such as married to, depend on, good at, interested in, angry with someone and congratulate on.
+    signs:
+      - '"married with", "depends of", "good in", "angry on", "congratulate for" or "pay attention on".'
+    explain: English pairs this word with a different preposition.
+    lesson: This word always takes the same preposition, and it isn't the one in {quote}. Check which one it pairs with.
+    core: false
+    esl: true
+    examples:
+      - before: Her brother is married with a doctor from Chennai.
+        after: Her brother is married to a doctor from Chennai.
+      - before: The price depends of the size of the order.
+        after: The price depends on the size of the order.
+
+  - id: state-verbs
+    title: Verbs that describe a state
+    category: correctness
+    means: Verbs for states rather than actions (have when it means own, know, believe, understand, want, belong, seem) usually don't take the -ing form. "Having lunch" is fine because eating is an action; "having two brothers" is a state.
+    signs:
+      - '"am", "is" or "are" with knowing, understanding, believing, wanting or belonging.'
+      - '"having" meaning owning or containing, as in "I am having two years of experience".'
+    explain: This verb describes a state, and English uses the simple form, not -ing, for states.
+    lesson: Ask whether this is happening right now or is simply true. If it's simply true, the verb in {quote} takes the simple form.
+    core: true
+    esl: true
+    examples:
+      - before: I am having five years of experience in sales.
+        after: I have five years of experience in sales.
+      - before: He is knowing the shortcut already.
+        after: He knows the shortcut already.
+
+  - id: keep-the-tense
+    title: Keep the tense steady
+    category: correctness
+    means: Within one passage, verbs stay in the same time frame unless the time really changes. After a past reporting verb such as said or told, "will" usually becomes "would" and "can" becomes "could".
+    signs:
+      - A passage told in the past slips into the present for no reason.
+      - '"said he will" or "told me she can" after a past reporting verb.'
+    explain: The time frame shifts here, so the reader may wonder when things happen.
+    lesson: Find the time frame of the passage and check each verb against it. {quote} moves to a different time.
+    core: true
+    esl: true
+    examples:
+      - before: Yesterday the client called and asks for a new draft.
+        after: Yesterday the client called and asked for a new draft.
+      - before: She said she will send the file today.
+        after: She said she would send the file today.
+
+  - id: finished-time-simple-past
+    title: Finished time takes the simple past
+    category: correctness
+    means: With a finished time such as yesterday, last week, in 2019 or two days ago, English uses the simple past (I saw), not the present perfect (I have seen). The present perfect is for time up to now.
+    signs:
+      - '"have" or "has" plus a past form next to yesterday, ago, last or a past year.'
+    explain: This sentence names a time that is over, and that calls for the simple past.
+    lesson: Look for a word that fixes the time in the past. If there is one, as in {quote}, the verb takes the simple past.
+    core: false
+    esl: true
+    examples:
+      - before: I have met the editor last week.
+        after: I met the editor last week.
+
+  - id: subject-verb-agreement
+    title: The verb matches its subject
+    category: correctness
+    means: A singular subject takes a singular verb and a plural subject a plural verb. The verb agrees with the main noun of the subject, not the nearest noun, so "the list of tasks is long".
+    signs:
+      - he, she or it with "don't", "have" or a present verb without -s.
+      - A verb that matches a noun inside an "of" phrase instead of the subject.
+    explain: The verb here doesn't match the subject it belongs to.
+    lesson: Find who or what does the action, and check whether it is one or many. In {quote}, the verb doesn't match it.
+    core: true
+    esl: true
+    examples:
+      - before: The quality of the videos are getting better.
+        after: The quality of the videos is getting better.
+      - before: She don't post on Sundays.
+        after: She doesn't post on Sundays.
+
+  - id: each-and-one-of
+    title: Each, every and one of
+    category: correctness
+    means: '"Each", "every", "everyone" and "one of" pick out a single item, so the verb is singular. After "one of", the noun for the group is plural: one of my friends is.'
+    signs:
+      - '"each of them have", "every student are" or "everyone are".'
+      - '"one of my friend" or "one of the best movie".'
+    explain: These words single out one item, which sets both the verb and the noun form.
+    lesson: '"One of" picks one from a group, so the group is plural and the verb is singular. "Each" and "every" take a singular verb. Check both in {quote}.'
+    core: false
+    esl: true
+    examples:
+      - before: One of my friend have started a podcast.
+        after: One of my friends has started a podcast.
+      - before: Each of the drafts need a title.
+        after: Each of the drafts needs a title.
+
+  - id: uncountable-noun
+    title: Nouns you can't count
+    category: correctness
+    means: Some nouns are uncountable in English and have no plural, such as information, advice, feedback, equipment, furniture, luggage, research, news and homework. They take "some" or "a piece of", not "a" or -s.
+    signs:
+      - '"informations", "advices", "feedbacks", "equipments", "furnitures" or "researches".'
+      - '"an advice", "a feedback" or "an information".'
+    explain: This noun is uncountable in English, so it has no plural and doesn't take "a".
+    lesson: Treat this noun as an amount, not as separate items. {quote} counts it. If you need a single item, "a piece of" works.
+    core: true
+    esl: true
+    examples:
+      - before: Thanks for all the feedbacks on my last post.
+        after: Thanks for all the feedback on my last post.
+      - before: Can I give you an advice before the interview?
+        after: Can I give you some advice before the interview?
+
+  - id: fewer-or-less
+    title: Many or much, fewer or less
+    category: correctness
+    means: Countable nouns (people, mistakes, videos) take "many" and "fewer". Uncountable nouns (time, money, traffic) take "much" and "less".
+    signs:
+      - '"less" or "much" before a plural noun, as in "less people".'
+      - '"many" or "fewer" before an uncountable noun.'
+    explain: The word for "how many" changes with whether the noun can be counted.
+    lesson: Ask whether you could put a number in front of the noun. If you could, {quote} needs the counting word.
+    core: false
+    esl: true
+    examples:
+      - before: We got less comments this week than last week.
+        after: We got fewer comments this week than last week.
+
+  - id: question-word-order
+    title: Word order in a question
+    category: correctness
+    means: In a direct question the helping verb comes before the subject, as in "why are you late?". When there is no helping verb, do, does or did supplies one.
+    signs:
+      - A question word followed straight by the subject and verb, as in "why you are late?".
+      - A question with no do, does or did where one is needed, as in "what this means?".
+    explain: In an English question the helping verb comes before the subject, and here it comes after.
+    lesson: Find the subject and the helping verb, and check that the helping verb comes first. {quote} uses the order of a statement.
+    core: true
+    esl: true
+    examples:
+      - before: Why you are not posting on Instagram?
+        after: Why are you not posting on Instagram?
+      - before: What this error means?
+        after: What does this error mean?
+
+  - id: question-inside-sentence
+    title: Word order when a question sits inside a sentence
+    category: correctness
+    means: A question inside a longer sentence, after words such as "tell me", "I know" or "I wonder", goes back to statement order, with the subject before the verb.
+    signs:
+      - '"tell me", "know", "wonder" or "ask" followed by a question word and then the verb before the subject.'
+    explain: When a question sits inside another sentence, it takes the order of a statement.
+    lesson: The question in {quote} sits inside a longer sentence, so its subject comes before its verb.
+    core: false
+    esl: true
+    examples:
+      - before: Can you tell me where is the venue?
+        after: Can you tell me where the venue is?
+      - before: I don't know what does she want.
+        after: I don't know what she wants.
+
+  - id: one-comparison-word
+    title: One comparison word is enough
+    category: correctness
+    means: A comparison uses either -er/-est or more/most, never both. Better, worse, best and worst already compare, so they never take more or most.
+    signs:
+      - '"more" or "most" before a word ending in -er or -est.'
+      - '"more better", "more worse" or "most best".'
+    explain: The word already compares, so adding more or most compares twice.
+    lesson: Check how {quote} makes the comparison. One way is enough.
+    core: false
+    esl: true
+    examples:
+      - before: This mic sounds more better than my old one.
+        after: This mic sounds better than my old one.
+
+  - id: modal-plain-verb
+    title: After can, should or must
+    category: correctness
+    means: After a modal verb (can, could, will, would, should, must, may, might) comes the plain verb, with no "to" and no -s. "Can able to" mixes two forms; English uses "can" or "am able to".
+    signs:
+      - '"can able to" or "could able to".'
+      - '"should to", "must to" or a modal followed by a verb ending in -s.'
+    explain: After a modal verb, English uses the plain verb on its own.
+    lesson: Check the verb right after the modal in {quote}. It takes the plain form, with no "to" and no -s.
+    core: true
+    esl: true
+    examples:
+      - before: I can able to finish the edit tonight.
+        after: I can finish the edit tonight.
+      - before: You should to check the audio first.
+        after: You should check the audio first.
+
+  - id: its-or-it-is
+    title: Its or it's
+    category: correctness
+    means: '"It''s" is short for "it is" or "it has". "Its" shows belonging, like his or her, and has no apostrophe.'
+    signs:
+      - '"it''s" where "it is" doesn''t fit, as in "the app lost it''s data".'
+      - '"its" where "it is" fits.'
+    explain: The two sound the same but do different jobs, and this one is the other job.
+    lesson: Read {quote} with "it is" in place of the word. If that works, it needs the apostrophe; if not, it doesn't.
+    core: true
+    examples:
+      - before: The channel changed it's name last year.
+        after: The channel changed its name last year.
+
+  - id: comma-joins-sentences
+    title: Two sentences, one comma
+    category: correctness
+    means: Two complete sentences joined only by a comma read as one run-on sentence. A full stop, a semicolon, or a joining word such as and, but or so fixes it. Short steps in order joined by ", then", as in "We cut the intro, then we added captions.", are fine and are not flagged.
+    signs:
+      - A comma alone between two statements that could each stand alone as a sentence, with no joining word.
+      - A comma before "however" or "therefore" joining two sentences.
+    explain: These are two full sentences held together only by a comma.
+    lesson: Find where the first complete thought ends in {quote}. A comma alone can't join two sentences.
+    core: false
+    examples:
+      - before: The video went live at six, it had 500 views by seven.
+        after: The video went live at six. It had 500 views by seven.

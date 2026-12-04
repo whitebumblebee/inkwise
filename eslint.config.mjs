@@ -8,9 +8,19 @@ import noHardcodedStyle from "./eslint-rules/no-hardcoded-style.js";
 
 const SOURCES = "**/*.{ts,tsx,mts,cts,js,mjs,cjs}";
 
-// Only packages/ai may import a model provider SDK.
+// Only packages/ai may import a model provider SDK (Requirement 13.1): Gemini (current and
+// legacy SDKs, Vertex), OpenAI, Anthropic, and any DeepSeek package (no official SDK; the
+// adapters the design allows would use one of these names). Subpaths match too.
 const modelSdkPattern = {
-  group: ["@google/genai", "openai", "@anthropic-ai/*", "deepseek*"],
+  group: [
+    "@google/genai",
+    "@google/generative-ai",
+    "@google-cloud/vertexai",
+    "openai",
+    "@anthropic-ai/*",
+    "deepseek*",
+    "@deepseek*/*",
+  ],
   message: "Model calls go through @inkwise/ai (the gateway).",
 };
 
@@ -70,23 +80,10 @@ export default defineConfig([
   // replaces an earlier one for the same file, so the blocks below never overlap: each file
   // gets exactly one block holding every restriction that applies to it.
   {
-    // Everything outside the three groups below: packages/ai, scripts, prompts, eslint-rules,
-    // root config files and any future package.
+    // Everything except the two packages below: apps, packages/core, evals, scripts, prompts,
+    // eslint-rules, root config files and any future package. No model SDK, no queries.
     files: [SOURCES],
-    ignores: ["apps/**", "packages/core/**", "packages/db/**", "evals/**"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        { paths: dbPaths, patterns: dbPatterns },
-      ],
-    },
-  },
-  {
-    files: [
-      "apps/**/" + SOURCES,
-      "packages/core/**/" + SOURCES,
-      "evals/**/" + SOURCES,
-    ],
+    ignores: ["packages/ai/**", "packages/db/**"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -95,9 +92,47 @@ export default defineConfig([
     },
   },
   {
+    // The gateway: the only place a model SDK may be imported (13.1). No queries.
+    files: ["packages/ai/**/" + SOURCES],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: dbPaths, patterns: dbPatterns },
+      ],
+    },
+  },
+  {
     files: ["packages/db/**/" + SOURCES],
     rules: {
       "no-restricted-imports": ["error", { patterns: [modelSdkPattern] }],
+    },
+  },
+  // Text-free logging (Requirement 19.1). console.* may take only a literal first argument;
+  // anything structured goes through createLogger from @inkwise/core/observability. This is
+  // the only `no-restricted-syntax` block, so it overrides nothing. CLI files print
+  // operator-facing lines with no document text and are exempt by name.
+  {
+    files: ["apps/*/src/**/" + SOURCES, "packages/*/src/**/" + SOURCES],
+    ignores: [
+      "packages/core/src/observability/logger.ts",
+      "packages/db/src/seed/cli.ts",
+      "packages/db/src/migrate.ts",
+      "packages/db/src/registry-sync-cli.ts",
+      "packages/db/src/usage-summary-cli.ts",
+      "packages/db/src/docs.ts",
+      "packages/ai/src/prompts/lock-cli.ts",
+      "packages/core/src/rubric/lock-cli.ts",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.type='MemberExpression'][callee.object.name='console'][arguments.0.type!='Literal']",
+          message:
+            "console.* takes a literal message only. Use createLogger() from @inkwise/core/observability for fields; never log document text.",
+        },
+      ],
     },
   },
   {

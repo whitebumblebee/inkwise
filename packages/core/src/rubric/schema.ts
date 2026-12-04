@@ -32,6 +32,9 @@ export const RuleId = z
 
 const nonEmpty = z.string().trim().min(1);
 
+/** The only placeholder a lesson may use (Requirement 9.8). */
+export const LESSON_PLACEHOLDERS = ["quote"] as const;
+
 export const Rule = z
   .object({
     id: RuleId,
@@ -54,7 +57,19 @@ export const Rule = z
       .min(1),
     retired: z.boolean().default(false),
   })
-  .strict();
+  .strict()
+  .superRefine((rule, ctx) => {
+    const allowed: readonly string[] = LESSON_PLACEHOLDERS;
+    for (const [, name] of rule.lesson.matchAll(/\{([^{}]*)\}/g)) {
+      if (!allowed.includes(name!)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["lesson"],
+          message: `rule "${rule.id}": unknown placeholder {${name}}`,
+        });
+      }
+    }
+  });
 export type Rule = z.infer<typeof Rule>;
 
 export const RulesFile = z
@@ -98,10 +113,44 @@ export const GenrePack = z
     limits: z
       .object({
         max_chars: z.number().int().positive().optional(),
+        /** Character limits per platform; social_post only (Requirement 10.4). */
+        max_chars_by_platform: z
+          .object({
+            x: z.number().int().positive().optional(),
+            linkedin: z.number().int().positive().optional(),
+            instagram: z.number().int().positive().optional(),
+          })
+          .strict()
+          .optional(),
+        /** Speaking rate for spoken-time estimates; script only (Requirement 10.4). */
         words_per_minute: z.number().int().positive().optional(),
       })
       .strict()
       .default({}),
   })
-  .strict();
+  .strict()
+  .superRefine((pack, ctx) => {
+    const { max_chars_by_platform, words_per_minute } = pack.limits;
+    if (max_chars_by_platform && pack.genre !== "social_post") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["limits", "max_chars_by_platform"],
+        message: "only the social_post pack has per-platform limits",
+      });
+    }
+    if (pack.genre === "script" && words_per_minute === undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["limits", "words_per_minute"],
+        message: "the script pack needs words_per_minute",
+      });
+    }
+    if (pack.genre !== "script" && words_per_minute !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["limits", "words_per_minute"],
+        message: "only the script pack has words_per_minute",
+      });
+    }
+  });
 export type GenrePack = z.infer<typeof GenrePack>;

@@ -53,7 +53,7 @@ const server = new Server({
 });
 
 await server.listen();
-console.log(JSON.stringify({ msg: "sync listening", port }));
+console.log("sync listening");
 
 let stopping = false;
 process.on("SIGTERM", async () => {

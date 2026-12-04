@@ -9,6 +9,7 @@ Check TipTap, Yjs, y-prosemirror, y-indexeddb and Hocuspocus docs through Contex
 writing code against them. Hocuspocus is v4: the v3 examples on the web are wrong.
 
 ## The rules
+
 - **Local first.** Every edit goes to the Yjs document and IndexedDB (y-indexeddb) before
   any network call. Typing never waits on the network, the AI or a React re-render.
 - **Keystroke budget 16 ms** on a mid-range Android phone. No work in ProseMirror
@@ -27,6 +28,7 @@ writing code against them. Hocuspocus is v4: the v3 examples on the web are wron
   refused and there are unsynced changes (iOS Safari evicts after 7 days without use).
 
 ## Suggestion anchoring (the Frankenstein seam)
+
 - Suggestions live in Postgres, not in the Yjs document. Each stores `anchor_from` and
   `anchor_to` as encoded Yjs relative positions plus `quote_hash`.
 - At request time record a relative position for the paragraph start and keep the text sent.
@@ -39,14 +41,18 @@ writing code against them. Hocuspocus is v4: the v3 examples on the web are wron
   never drawn in the wrong place.
 - **The cursor rule:** a render-time filter hides any suggestion overlapping the sentence
   that holds the selection. It is a pure function in `packages/core` with property tests.
+- TipTap v3 emits extra attributes (`orderedList.type`; `link` `target`/`rel`/`class`) that the
+  shared Doc_Schema (`packages/core/src/doc`) rejects, so spec 02 must configure TipTap to drop
+  them or extend the schema deliberately.
 - AI-written text carries the `inkwiseOrigin` mark (`write_for_me` | `show_me`) so the label
   survives edits and sync.
 - Accepting a rewrite is one transaction with its own undo step (y-prosemirror UndoManager,
   tracked origin), so ⌘Z restores the writer's words.
 
 ## Hocuspocus (apps/sync)
+
 - v4 constructor: `new Server({ port, extensions, debounce, maxDebounce, unloadImmediately,
-  websocketOptions })`. `onStoreDocument` receives `lastContext`, not `context`.
+websocketOptions })`. `onStoreDocument` receives `lastContext`, not `context`.
 - `onAuthenticate`: verify the document JWT (issued by apps/web, ≤ 5 min, bound to one
   docId and user). Reject anything else. Re-check ownership through `db.forUser`.
 - `onLoadDocument` / `onStoreDocument`: decrypt / encrypt with `@inkwise/core/crypto`.
@@ -61,6 +67,7 @@ writing code against them. Hocuspocus is v4: the v3 examples on the web are wron
   `doc-{id}-session-{n}` so retries and duplicates collapse.
 
 ## Tests that must exist
+
 - Two devices editing the same document offline, then reconnecting, end with both changes
   and no lost text (Playwright, two browser contexts, network toggled).
 - Property tests: anchors survive edits outside their range; an anchor never points at

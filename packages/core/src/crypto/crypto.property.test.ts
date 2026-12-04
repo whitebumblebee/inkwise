@@ -1,3 +1,4 @@
+import { createDecipheriv } from "node:crypto";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
@@ -68,6 +69,19 @@ describe("envelope encryption", () => {
     expect(
       (await w.unwrap(wrapped, keyVersion, { userId: "u1" })).equals(dek),
     ).toBe(true);
+  });
+  it("wraps locally with the same AAD as KmsKeyWrapper: user_key|<userId>", async () => {
+    const kek = newDataKey();
+    const dek = newDataKey();
+    const { wrapped } = await new LocalKeyWrapper(kek).wrap(dek, {
+      userId: "u1",
+    });
+    // Open the blob by hand ([format][key version][iv 12][tag 16][data]) with exactly that AAD.
+    const d = createDecipheriv("aes-256-gcm", kek, wrapped.subarray(2, 14));
+    d.setAAD(Buffer.from("user_key|u1", "utf8"));
+    d.setAuthTag(wrapped.subarray(14, 30));
+    const opened = Buffer.concat([d.update(wrapped.subarray(30)), d.final()]);
+    expect(opened.equals(dek)).toBe(true);
   });
   it("binds a locally wrapped data key to its user", async () => {
     const w = new LocalKeyWrapper(newDataKey());

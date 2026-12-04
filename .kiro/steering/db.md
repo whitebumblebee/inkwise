@@ -39,7 +39,7 @@ schema save).
 
 ## Isolation test
 
-`packages/db/src/isolation.test.ts` enumerates every Drizzle table with a `user_id`
+`packages/db/src/repo/isolation.property.test.ts` enumerates every Drizzle table with a `user_id`
 column, creates rows for users A and B, and proves A can't read, update or delete B's
 rows through every repository method. A new table is covered automatically. It runs on
 real Postgres: PGlite (Postgres compiled to WASM, in-process) by default, so it needs no

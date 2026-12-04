@@ -1,0 +1,53 @@
+# Technical and scientific writing (design docs, reports, papers, documentation): written
+# for a decision or a task. Precision, defined terms and the point first matter most.
+# Starter pack; spec 03a tunes it with the evals. Every active rule is listed on purpose.
+genre: technical
+version: 1
+rules:
+  # idea
+  one-real-idea: { strictness: strict }
+  back-the-claim: { strictness: strict }
+  end-on-the-point: { strictness: normal }
+  # specificity
+  name-the-thing: { strictness: strict }
+  show-an-example: { strictness: normal }
+  commit-or-cut-the-hedge: { strictness: normal }
+  # repetition
+  say-it-once: { strictness: normal }
+  vary-the-echo: { strictness: off }
+  one-word-one-meaning: { strictness: normal }
+  # reader
+  write-for-the-reader: { strictness: strict }
+  explain-the-term: { strictness: strict }
+  ask-plainly: { strictness: strict }
+  # readability
+  one-idea-per-sentence: { strictness: normal }
+  say-who-did-it: { strictness: gentle }
+  cut-the-padding: { strictness: strict }
+  # correctness
+  than-then: { strictness: strict }
+  article-before-singular: { strictness: strict }
+  no-the-for-general: { strictness: strict }
+  verb-without-preposition: { strictness: strict }
+  since-or-for: { strictness: strict }
+  fixed-preposition: { strictness: strict }
+  state-verbs: { strictness: strict }
+  keep-the-tense: { strictness: strict }
+  finished-time-simple-past: { strictness: strict }
+  subject-verb-agreement: { strictness: strict }
+  each-and-one-of: { strictness: strict }
+  uncountable-noun: { strictness: strict }
+  fewer-or-less: { strictness: strict }
+  question-word-order: { strictness: strict }
+  question-inside-sentence: { strictness: strict }
+  one-comparison-word: { strictness: strict }
+  modal-plain-verb: { strictness: strict }
+  its-or-it-is: { strictness: strict }
+  comma-joins-sentences: { strictness: normal }
+allow:
+  - Short steps in order joined by ", then" (a sequence, not a comma splice).
+  - The same technical term repeated exactly, for consistency.
+  - Passive voice in methods and results, where the actor doesn't matter.
+  - Code, identifiers, commands and units as written.
+  - Numbered steps and list items that are fragments.
+  - Hedges that state real uncertainty in results.

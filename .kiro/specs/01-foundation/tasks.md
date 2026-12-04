@@ -255,8 +255,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     yet exercised; no auth; no screens).
   - STOP and ask the product owner to review the isolation and encryption test output.
 
-- [ ] 5. Seed the new tables and guard production without `ALTER DATABASE SET`
-  - [ ] 5.1 Build the production guard on the `app_meta` marker
+- [x] 5. Seed the new tables and guard production without `ALTER DATABASE SET`
+  - [x] 5.1 Build the production guard on the `app_meta` marker
     - Product-owner note 1: `neondb_owner` on Neon is not a true superuser, so
       `ALTER DATABASE neondb SET inkwise.env = 'staging'` may fail with permission denied.
       The guard must not depend on it. First check the Neon docs on `neon_superuser`
@@ -280,7 +280,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       `INKWISE_ENV=production`; allows a local target with no marker; allows a target whose
       marker is `staging`; and proves no write happened on refusal (row counts unchanged).
     - _Requirements: 17.5_
-  - [ ] 5.2 Seed the new tables with the document schema
+  - [x] 5.2 Seed the new tables with the document schema
     - Extend `packages/db/src/seed/heavy.ts` and `run.ts`: 120 suggestions (20 per status),
       3 `writer_profile` versions, `skill_state` rows for 10 rules across `blog`, `script`
       and `novel_chapter`; every Writer_Text field through the codec; every revision state
@@ -291,7 +291,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       one heavy user after two runs; another user's rows unchanged; every revision state
       decodes and validates with the Doc_Schema.
     - _Requirements: 12.7, 17.1, 17.2, 17.3, 17.4, 17.6_
-  - [ ] 5.3 Prove migrations keep existing rows readable
+  - [x] 5.3 Prove migrations keep existing rows readable
     - Create `packages/db/src/migrations.upgrade.test.ts`: apply `0000`, insert heavy-user
       rows in the `0000` shape (SQL fixture with encrypted titles and states), apply every
       later migration, then read every row back through `forUser` as `inkwise_app`.
@@ -301,8 +301,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     finding.
   - _Requirements: 5.11, 12.7, 17.1–17.6_
 
-- [ ] 6. Finish the rubric, genre packs, rule-id lock and Registry_Sync
-  - [ ] 6.1 Extend the rubric schema and loader checks
+- [x] 6. Finish the rubric, genre packs, rule-id lock and Registry_Sync
+  - [x] 6.1 Extend the rubric schema and loader checks
     - In `packages/core/src/rubric/schema.ts` and `load.ts`: the `{quote}`-only placeholder
       check, errors with the file path and `rules.<index>.<field>`, the retired-rule-in-pack
       check, `max_chars_by_platform` on `GenrePack.limits`, `words_per_minute` for `script`,
@@ -311,26 +311,26 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests in `packages/core/src/rubric/rubric.test.ts`: each new error message, and that
       the grammar prompt version string changes when a pack file changes.
     - _Requirements: 9.4, 9.5, 9.6, 9.8, 10.2, 10.3, 10.4, 10.7_
-  - [ ] 6.2 Write the property test for loader error locations
+  - [x] 6.2 Write the property test for loader error locations
     - **Property 12: The rubric loader reports the precise location of an error**
     - File: `packages/core/src/rubric/load.property.test.ts`.
     - **Validates: Requirements 9.4, 9.5, 9.6, 9.8**
-  - [ ] 6.3 Write the property test for the YAML round trip
+  - [x] 6.3 Write the property test for the YAML round trip
     - **Property 13: Rubric and genre packs round-trip through YAML**
     - File: `packages/core/src/rubric/yaml.property.test.ts`.
     - **Validates: Requirements 10.8**
-  - [ ] 6.4 Add the rule-id lock
+  - [x] 6.4 Add the rule-id lock
     - Create `packages/core/src/rubric/lock.ts` (`updateLock`, `checkLock`, the three error
       messages in design §6), `lock-cli.ts`, the `rubric:lock` script, and
       `rubric/rules.lock.json` for the current rules. `pnpm test:rubric` runs `checkLock`
       on the real files.
     - Tests: `lock.test.ts` for each error message.
     - _Requirements: 9.7_
-  - [ ] 6.5 Write the property test for the lock
+  - [x] 6.5 Write the property test for the lock
     - **Property 14: The rule-id lock never loses an id**
     - File: `packages/core/src/rubric/lock.property.test.ts`.
     - **Validates: Requirements 9.7**
-  - [ ] 6.6 Write the rubric content and seven genre packs
+  - [x] 6.6 Write the rubric content and seven genre packs
     - Grow `rubric/rules.yaml` to at least 30 active rules in Inkwise's own words: at least
       2 per category and at least 12 `esl: true` rules covering articles, prepositions,
       tense agreement, subject-verb agreement, countable and uncountable nouns, and question
@@ -342,14 +342,14 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       social and script limits).
     - The product owner reviews every new rule at CHECKPOINT B.
     - _Requirements: 9.1, 9.2, 9.3, 9.9, 10.1, 10.4_
-  - [ ] 6.7 Write Registry_Sync
+  - [x] 6.7 Write Registry_Sync
     - Create `packages/db/src/registry-sync.ts` and the `registry:sync` script; it inserts
       with `on conflict (rule_id, content_hash) do nothing` and
       `on conflict (genre, content_hash) do nothing` as the owner role.
       `packages/db/src/migrate.ts` runs it after migrations.
     - Tests: `registry-sync.test.ts` (every rule and pack written; `inkwise_app` cannot write).
     - _Requirements: 10.5_
-  - [ ] 6.8 Write the property test for Registry_Sync idempotence
+  - [x] 6.8 Write the property test for Registry_Sync idempotence
     - **Property 15: Registry sync is idempotent**
     - File: `packages/db/src/registry-sync.property.test.ts`.
     - **Validates: Requirements 10.6**
@@ -358,8 +358,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     CHECKPOINT B; KIRO_LOG note.
   - _Requirements: 9.1–9.9, 10.1–10.8_
 
-- [ ] 7. Finalise the Suggestion contract
-  - [ ] 7.1 Make the schemas strict and add the review response and quote hash
+- [x] 7. Finalise the Suggestion contract
+  - [x] 7.1 Make the schemas strict and add the review response and quote hash
     - In `packages/core/src/contracts/suggestion.ts` make every schema `.strict()` and call
       `acceptModelSuggestions` with active rule ids only; create `contracts/review.ts`
       (`ReviewStatus`, `ReviewResponse`, `REVIEW_STATUS_COPY`); export from
@@ -368,35 +368,35 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests: `review.test.ts` (status copy), `quote-hash.test.ts` (64 hex, differs per key),
       a retired rule id is dropped.
     - _Requirements: 11.1, 11.2, 11.5, 11.6, 11.8_
-  - [ ] 7.2 Write the contract document and its sync test
+  - [x] 7.2 Write the contract document and its sync test
     - Create `docs/contracts/suggestion.md` (Field, Type, Limits, Meaning tables and one JSON
       example per schema) and `packages/core/src/contracts/doc-sync.test.ts` (field sets
       equal, examples parse).
     - _Requirements: 11.3_
-  - [ ] 7.3 Write the property test for grounded suggestions
+  - [x] 7.3 Write the property test for grounded suggestions
     - **Property 16: The Suggestion contract keeps only grounded, known-rule suggestions**
     - File: `packages/core/src/contracts/suggestion.property.test.ts` (extends the existing file).
     - **Validates: Requirements 11.5, 11.6, 11.7, 11.8**
-  - [ ] 7.4 Write the property test for the JSON round trip
+  - [x] 7.4 Write the property test for the JSON round trip
     - **Property 17: A Suggestion round-trips through JSON**
     - File: `packages/core/src/contracts/suggestion.property.test.ts`.
     - **Validates: Requirements 11.4**
   - Evidence: failing-then-passing tests; `pnpm gate` output; KIRO_LOG note.
   - _Requirements: 11.1–11.8_
 
-- [ ] 8. Add the text-free logger and full Sentry message scrubbing
-  - [ ] 8.1 Write the logger
+- [x] 8. Add the text-free logger and full Sentry message scrubbing
+  - [x] 8.1 Write the logger
     - Create `packages/core/src/observability/logger.ts` (`LogMsg`, `LOG_FIELDS`,
       `createLogger`, the safe-value pattern) and its export. Add the ESLint
       `no-restricted-syntax` rule banning `console.*` with a non-literal first argument in
       `apps/**/src` and `packages/**/src`, except the logger and CLI files.
     - Tests: `logger.test.ts` (an unknown key dropped, a sentence value becomes `[dropped]`).
     - _Requirements: 19.1_
-  - [ ] 8.2 Write the property test for the logger
+  - [x] 8.2 Write the property test for the logger
     - **Property 23: The logger drops everything outside the allow-list**
     - File: `packages/core/src/observability/logger.property.test.ts`.
     - **Validates: Requirements 19.1**
-  - [ ] 8.3 Replace every exception message in Sentry events
+  - [x] 8.3 Replace every exception message in Sentry events
     - Extend `scrubEvent` in `packages/core/src/observability/sentry.ts` to replace each
       `exception.values[].value` with `<type>:<code>`; check that
       `apps/web/src/sentry.server.config.ts`, `sentry.edge.config.ts` and
@@ -407,7 +407,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
   - Evidence: failing-then-passing tests; `pnpm gate` output; KIRO_LOG note.
   - _Requirements: 19.1, 19.2_
 
-- [ ] 9. CHECKPOINT B: seed, rubric, contract and logger
+- [x] 9. CHECKPOINT B: seed, rubric, contract and logger
   - Run `pnpm gate` and paste the output.
   - Screenshots at 375 px and 1440 px of the home page (unchanged).
   - The rubric hash changed the grammar prompt version: run `pnpm eval grammar-sample --smoke`
@@ -418,8 +418,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
   - Write the KIRO_LOG entry, including what is NOT done.
   - STOP and ask the product owner to try `pnpm seed` locally and review the rubric.
 
-- [ ] 10. Complete the AI gateway
-  - [ ] 10.1 Add ordered prompt parts, typed errors, model-offer checks and the timeout signal
+- [x] 10. Complete the AI gateway
+  - [x] 10.1 Add ordered prompt parts, typed errors, model-offer checks and the timeout signal
     - Check the `@google/genai` 3.6 docs (Context7): `systemInstruction`, `contents` parts,
       `thinkingConfig` levels, `config.abortSignal`.
     - In `packages/ai/src/provider.ts`, `gateway.ts`, `models.ts`, a new `errors.ts` and
@@ -436,16 +436,16 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       500 ms (fake clock); `blocked` is a status; two invalid outputs give
       `invalid_output`; `providerMs` is recorded.
     - _Requirements: 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.11, 13.12, 18.4_
-  - [ ] 10.2 Write the incremental JSON item scanner
+  - [x] 10.2 Write the incremental JSON item scanner
     - Create `packages/ai/src/stream-json.ts` (`createItemScanner(itemsKey)` with `push` and
       `finish`; tracks strings, escapes and depth; no dependency).
     - Tests: `stream-json.test.ts` (escaped quotes and braces inside strings, nested objects).
     - _Requirements: 13.2_
-  - [ ] 10.3 Write the property test for the scanner
+  - [x] 10.3 Write the property test for the scanner
     - **Property 19: Streaming JSON parsing equals whole-buffer parsing**
     - File: `packages/ai/src/stream-json.property.test.ts` (arbitrary chunk splits).
     - **Validates: Requirements 13.2**
-  - [ ] 10.4 Add streaming and cancellation
+  - [x] 10.4 Add streaming and cancellation
     - `GeminiProvider.generateStream` in `packages/ai/src/providers/gemini.ts`
       (`generateContentStream`, latest `usageMetadata`, `blocked` on block reasons);
       `Gateway.stream` in `gateway.ts` per design §9 steps 1–6.
@@ -454,11 +454,11 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       cancellation aborts the provider and writes exactly one `cancelled` usage event with
       the tokens so far; every status writes exactly one usage event.
     - _Requirements: 13.2, 13.3, 14.1_
-  - [ ] 10.5 Write the property test for cost
+  - [x] 10.5 Write the property test for cost
     - **Property 20: Cost is non-negative and monotonic in token counts**
     - File: `packages/ai/src/cost.property.test.ts`.
     - **Validates: Requirements 14.5**
-  - [ ] 10.6 Enforce provider-SDK and key boundaries
+  - [x] 10.6 Enforce provider-SDK and key boundaries
     - Add `no-restricted-imports` for `@google/genai` (and other provider SDKs) outside
       `packages/ai` to the root ESLint config. Extend the client-bundle scan in
       `scripts/audit/` so `pnpm build` fails when a key name (`GEMINI_API_KEY`,
@@ -472,8 +472,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     KIRO_LOG.
   - _Requirements: 13.1–13.13, 14.1–14.3, 14.5, 18.4_
 
-- [ ] 11. Add the Postgres budget store and usage sink
-  - [ ] 11.1 Write `PgBudgetStore`
+- [x] 11. Add the Postgres budget store and usage sink
+  - [x] 11.1 Write `PgBudgetStore`
     - Create `packages/db/src/repo/budget.ts` per design §9: release stale reservations,
       upsert counters, lock scope rows in a fixed order, refuse with `BudgetExceededError(scope)`,
       reserve, and an idempotent `release(actual)`. UTC day from `utcDay`.
@@ -481,13 +481,13 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       reservation is released after 10 minutes with a fake clock, a new UTC day starts at
       zero).
     - _Requirements: 15.1, 15.2, 15.3, 15.5, 15.6_
-  - [ ] 11.2 Write the property test for the budget invariant
+  - [x] 11.2 Write the property test for the budget invariant
     - **Property 21: The budget store never exceeds a cap under concurrency**
     - File: `packages/db/src/repo/budget.property.test.ts`. Interleaved reservations on
       PGlite; true concurrency over several connections when `DATABASE_URL_TEST` is set
       (CI runs it on real Postgres).
     - **Validates: Requirements 15.2, 15.4, 15.5, 15.6**
-  - [ ] 11.3 Write `PgUsageSink`, the retrying writer and the usage summary
+  - [x] 11.3 Write `PgUsageSink`, the retrying writer and the usage summary
     - Create `packages/db/src/repo/usage.ts` (`PgUsageSink.record` in `withSystem('usage')`,
       `usageSummary(env, day)` with cost, calls and cached share per route and model) and
       `packages/ai/src/usage-retry.ts` (`recordWithRetry`: 3 attempts at 50, 200, 800 ms,
@@ -496,7 +496,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests: a failing sink is retried 3 times, the AI call still returns, the Sentry event
       has only the three tags; `usageSummary` over seeded rows.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.6, 14.7_
-  - [ ] 11.4 Build the gateway composition root
+  - [x] 11.4 Build the gateway composition root
     - Create `apps/web/src/server/ai.ts` (`import "server-only"`): `PgBudgetStore` and
       `PgUsageSink` for `staging` and `production`, `MemoryBudgetStore` with the Postgres
       sink locally; evals keep their in-memory store.
@@ -507,7 +507,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     Docker Postgres; `pnpm gate` output; KIRO_LOG note.
   - _Requirements: 14.1–14.7, 15.1–15.6, 16.7_
 
-- [ ] 12. CHECKPOINT C: gateway, budget and usage
+- [x] 12. CHECKPOINT C: gateway, budget and usage
   - Run `pnpm gate` and paste the output.
   - Screenshots at 375 px and 1440 px of the home page (unchanged).
   - Run `pnpm eval grammar-sample --smoke` and paste the pass rates and cost; paste the
@@ -516,8 +516,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
   - Write the KIRO_LOG entry, including what is NOT done (no product route uses `stream()`).
   - STOP and ask the product owner to review the eval result and the usage summary.
 
-- [ ] 13. Write the pure auth decisions and the signup gate
-  - [ ] 13.1 Write the redirect, message, rate-limit, email and delete-confirm functions
+- [x] 13. Write the pure auth decisions and the signup gate
+  - [x] 13.1 Write the redirect, message, rate-limit, email and delete-confirm functions
     - Create `packages/core/src/auth/{next-path.ts,messages.ts,rate-limit.ts,email.ts,confirm.ts,index.ts}`
       and the `./auth` export: `safeNext`, `signInMessage` (the design's copy table),
       `allowedToSend(previousUnexpired, now)`, the `z.email()` check, `canDelete(email, typed)`.
@@ -525,30 +525,30 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       routes), `messages.test.ts` (every row of the copy table), `email.test.ts`
       (whitespace and malformed addresses).
     - _Requirements: 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.14, 2.4, 4.3_
-  - [ ] 13.2 Write the property test for safe redirects
+  - [x] 13.2 Write the property test for safe redirects
     - **Property 1: Safe redirect stays same-origin or falls back to /write**
     - File: `packages/core/src/auth/next-path.property.test.ts`.
     - **Validates: Requirements 1.6, 1.7, 1.8**
-  - [ ] 13.3 Write the property test for the magic-link rate limit
+  - [x] 13.3 Write the property test for the magic-link rate limit
     - **Property 2: Magic-link rate limit never exceeds five per fifteen minutes**
     - File: `packages/core/src/auth/rate-limit.property.test.ts`.
     - **Validates: Requirements 1.14**
-  - [ ] 13.4 Write the property test for delete confirmation
+  - [x] 13.4 Write the property test for delete confirmation
     - **Property 3: Delete-confirmation predicate matches only the exact email**
     - File: `packages/core/src/auth/confirm.property.test.ts`.
     - **Validates: Requirements 4.3**
-  - [ ] 13.5 Write the signup gate decisions and config
+  - [x] 13.5 Write the signup gate decisions and config
     - Create `packages/core/src/signup/{gate.ts,config.ts,index.ts}` and the `./signup`
       export: `decideFirstSignIn`, `decideAdmission`, `readGateConfig` (default 200, startup
       failure on a non-integer, lower-cased `SIGNUP_ALLOWLIST`).
     - Tests: `config.test.ts` (unset, `0`, `abc`, negative), `gate.test.ts` examples.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.7, 3.8_
-  - [ ] 13.6 Write the property test for the gate decision
+  - [x] 13.6 Write the property test for the gate decision
     - **Property 7: The signup gate decides admission by the counting rule**
     - File: `packages/core/src/signup/gate.property.test.ts`. The Data_Key and workspace
       part of this property is checked against the adapter in task 14.2.
     - **Validates: Requirements 3.2, 3.3, 3.4, 3.11**
-  - [ ] 13.7 Write the model-based property test for the cap invariant
+  - [x] 13.7 Write the model-based property test for the cap invariant
     - **Property 8: The cap invariant holds and admission follows join order**
     - File: `packages/core/src/signup/gate.model.property.test.ts` (fast-check model-based
       commands: sign-in, raise cap, lower cap, allowlist add).
@@ -556,8 +556,8 @@ tagged `Feature: 01-foundation, Property N: <title>`.
   - Evidence: failing-then-passing tests; `pnpm gate` output; KIRO_LOG note.
   - _Requirements: 1.6–1.14, 2.4, 3.1–3.4, 3.7, 3.8, 3.10, 4.3_
 
-- [ ] 14. Write the auth repository and account deletion
-  - [ ] 14.1 Write `repo/auth.ts`
+- [x] 14. Write the auth repository and account deletion
+  - [x] 14.1 Write `repo/auth.ts`
     - Create `packages/db/src/repo/auth.ts`, all in `withSystem('auth')`: `createUser` (wrap
       the DEK before the transaction; `pg_advisory_xact_lock(hashtext('inkwise.signup_gate'))`;
       count; insert `user`, `user_key` with `key_version`, `Personal` workspace in one
@@ -570,14 +570,14 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests: `auth.test.ts` (hashed session lookup, expired session is `null`, single-use
       token, rate-limit backstop, a KMS failure during wrap creates nothing).
     - _Requirements: 1.2, 1.4, 1.14, 3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.11, 7.9_
-  - [ ] 14.2 Test the adapter flows on Postgres
+  - [x] 14.2 Test the adapter flows on Postgres
     - Create `packages/db/src/repo/auth.integration.test.ts`: parallel first sign-ins racing
       for the last place admit exactly one (real concurrency with `DATABASE_URL_TEST`);
       Google `linkAccount` after a magic-link user leaves one `user` row with two methods;
       every new user, admitted or waitlisted, has a `user_key` row and a `Personal`
       workspace; a re-sign-in after deletion gets a new id and a new DEK.
     - _Requirements: 1.5, 3.9, 3.11, 4.10_
-  - [ ] 14.3 Write `account.summary` and `account.deleteEverything`
+  - [x] 14.3 Write `account.summary` and `account.deleteEverything`
     - Create `packages/db/src/repo/account.ts`: delete `user_key` first, null
       `usage_event.user_id`, delete every other table from `userDataTables()` leaves first,
       then `user`, in one `forUser` transaction; return per-table counts.
@@ -585,19 +585,19 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       wrapper and that the test enumerating every User_Data_Table finds zero rows of the
       deleted user.
     - _Requirements: 4.1, 4.4, 4.5, 4.7_
-  - [ ] 14.4 Write the property test for complete deletion
+  - [x] 14.4 Write the property test for complete deletion
     - **Property 4: Deleting an account removes all of its rows and none of another's**
     - File: `packages/db/src/repo/account.property.test.ts`.
     - **Validates: Requirements 4.4, 4.5, 4.7**
-  - [ ] 14.5 Write the property test for failed deletion
+  - [x] 14.5 Write the property test for failed deletion
     - **Property 5: A failed deletion changes nothing**
     - File: `packages/db/src/repo/account.rollback.property.test.ts` (fail at every step index).
     - **Validates: Requirements 4.8**
   - Evidence: failing-then-passing tests including the race; `pnpm gate` output; KIRO_LOG note.
   - _Requirements: 1.2, 1.4, 1.5, 1.14, 3.2–3.11, 4.1, 4.4–4.10, 7.9_
 
-- [ ] 15. Wire Auth.js into the web app
-  - [ ] 15.1 Configure Auth.js with the custom adapter and Google
+- [x] 15. Wire Auth.js into the web app
+  - [x] 15.1 Configure Auth.js with the custom adapter and Google
     - Check the Auth.js v5 docs (Context7 and authjs.dev): adapter interface, database
       sessions, `trustHost`, Google `allowDangerousEmailAccountLinking`, the `signIn`
       callback, cookie names.
@@ -610,7 +610,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
       (the linking flag and the callbacks are wired), `cookies.test.ts` (the `Set-Cookie`
       header has `HttpOnly`, `SameSite=Lax`, and `Secure` outside local).
     - _Requirements: 1.1, 1.2, 1.5, 2.5_
-  - [ ] 15.2 Send magic links through Resend with a test mail sink
+  - [x] 15.2 Send magic links through Resend with a test mail sink
     - Create `apps/web/src/server/auth/email.ts` (`sendMagicLink`: Resend REST with
       `Idempotency-Key: magic-link/<sha256(token)>`, one retry on 429 or 5xx, then throw;
       logs only the HTTP status) and the `sink` transport writing
@@ -620,7 +620,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     - Tests: `email.test.ts` against a local HTTP stub of Resend (success, 500 then 200,
       500 twice throws, the idempotency key repeats on retry), and the sink refusal.
     - _Requirements: 1.3, 1.11_
-  - [ ] 15.3 Write the viewer guards and the error mapper
+  - [x] 15.3 Write the viewer guards and the error mapper
     - Create `apps/web/src/server/auth/{guard.ts,rate-limit.ts}` and
       `apps/web/src/server/errors.ts`: `resolveViewer` (`anon | expired | waitlisted | admitted`,
       calling `admitIfRoom` for waitlisted users), `requireViewer`, `withViewer` (401
@@ -632,7 +632,7 @@ tagged `Feature: 01-foundation, Property N: <title>`.
     `next-auth` reason in KIRO_LOG.
   - _Requirements: 1.1–1.5, 1.11, 2.3, 2.5, 3.5, 3.7, 3.8, 7.9_
 
-- [ ] 16. CHECKPOINT D: auth core
+- [-] 16. CHECKPOINT D: auth core
   - Run `pnpm gate` and paste the output.
   - Screenshots at 375 px and 1440 px of the home page (unchanged).
   - No AI route touched since CHECKPOINT C, so no eval. No deploy, so no staging check.

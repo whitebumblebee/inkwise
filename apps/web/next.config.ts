@@ -12,7 +12,8 @@ const config: NextConfig = {
   // Standalone output for the Cloud Run container (apps/web/Dockerfile).
   output: "standalone",
   outputFileTracingRoot: repoRoot,
-  transpilePackages: ["@inkwise/core"],
+  // Internal packages ship TypeScript source; src/server/ai.ts imports ai and db.
+  transpilePackages: ["@inkwise/core", "@inkwise/ai", "@inkwise/db"],
   poweredByHeader: false,
   reactStrictMode: true,
 };
@@ -21,7 +22,9 @@ export default withSentryConfig(config, {
   org: "self-bbt",
   project: "inkwise",
   // Set SENTRY_AUTH_TOKEN in CI/Cloud Build to upload production source maps (no-op when unset).
-  ...(process.env.SENTRY_AUTH_TOKEN ? { authToken: process.env.SENTRY_AUTH_TOKEN } : {}),
+  ...(process.env.SENTRY_AUTH_TOKEN
+    ? { authToken: process.env.SENTRY_AUTH_TOKEN }
+    : {}),
   widenClientFileUpload: true,
   silent: !process.env.CI,
 });

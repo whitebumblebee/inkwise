@@ -13,14 +13,18 @@
     "test": "vitest run",
     "test:rubric": "vitest run packages/core/src/rubric prompts",
     "test:help": "vitest run packages/core/src/help",
-    "build": "pnpm -r build",
+    "build": "pnpm -r build && pnpm audit:bundle",
+    "audit:bundle": "bash scripts/audit/scan-client-bundle.sh",
     "e2e": "pnpm --filter @inkwise/web e2e",
     "eval": "tsx evals/src/cli.ts",
     "db:generate": "pnpm --filter @inkwise/db generate",
     "db:migrate": "pnpm --filter @inkwise/db migrate",
     "db:docs": "pnpm --filter @inkwise/db docs",
     "seed": "pnpm --filter @inkwise/db seed",
-    "prompts:lock": "tsx packages/ai/src/prompts/lock-cli.ts"
+    "registry:sync": "pnpm --filter @inkwise/db registry:sync",
+    "usage:summary": "pnpm --filter @inkwise/db usage:summary",
+    "prompts:lock": "tsx packages/ai/src/prompts/lock-cli.ts",
+    "rubric:lock": "tsx packages/core/src/rubric/lock-cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

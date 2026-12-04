@@ -1,15 +1,20 @@
-import { randomBytes } from "node:crypto";
 import { rmSync } from "node:fs";
-import { encrypt, LocalKeyWrapper, newDataKey } from "@inkwise/core/crypto";
+import { LocalKeyWrapper, newDataKey } from "@inkwise/core/crypto";
 import { uuidv7 } from "@inkwise/core/ids";
-import { is } from "drizzle-orm";
-import { getTableConfig, PgTable, type PgColumn } from "drizzle-orm/pg-core";
 import fc from "fast-check";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import * as schema from "../schema/index.ts";
-import { insertUser, type FixtureUser } from "../testing/fixtures.ts";
 import { testPg, type TestPg } from "../testing/pg.ts";
 import { migrationsUpTo } from "../testing/pglite.ts";
+import {
+  insertSql,
+  prng,
+  q,
+  rowFactory,
+  userTableModels,
+  type Owner,
+  type Row,
+  type TableModel,
+} from "../testing/rows.ts";
 import { createDb, type Db, type UserRepo } from "./scope.ts";
 
 // Feature: 01-foundation, Property 6: Per-user isolation across every repository method
@@ -27,111 +32,58 @@ const PROPERTY =
   "Feature: 01-foundation, Property 6: Per-user isolation across every repository method";
 const RLS_VIOLATION = "42501"; // insufficient_privilege: what Postgres raises for an RLS refusal
 
-type Row = Record<string, unknown>;
-interface Fk {
-  column: string;
-  table: string;
-  foreignColumn: string;
-}
-interface TableModel {
-  name: string;
-  columns: PgColumn[];
-  fks: Fk[];
-  /** One row per user (the user row itself, or user_id is unique): no extra rows generated. */
-  singleton: boolean;
-  userIdNullable: boolean;
-}
-
-/** Every Drizzle table with a user_id column, parents before children. Later tables join automatically. */
-function userTableModels(): TableModel[] {
-  const configs = (Object.values(schema) as unknown[])
-    .filter((v): v is PgTable => is(v, PgTable))
-    .map((t) => getTableConfig(t))
-    .filter((c) => c.columns.some((col) => col.name === "user_id"));
-  const fksOf = (c: (typeof configs)[number]): Fk[] =>
-    c.foreignKeys.flatMap((fk) => {
-      const ref = fk.reference();
-      return ref.columns.map((col, i) => ({
-        column: col.name,
-        table: getTableConfig(ref.foreignTable).name,
-        foreignColumn: ref.foreignColumns[i]!.name,
-      }));
-    });
-  const all = configs.map((c) => ({ c, fks: fksOf(c) }));
-  const models: TableModel[] = all.map(({ c, fks }) => {
-    const userId = c.columns.find((col) => col.name === "user_id")!;
-    const onlyUserId = (cols: { name: string }[]) =>
-      cols.length === 1 && cols[0]!.name === "user_id";
-    const isUserTable = all.some((o) =>
-      o.fks.some((f) => f.column === "user_id" && f.table === c.name),
-    );
-    const singleton =
-      isUserTable ||
-      userId.primary ||
-      userId.isUnique ||
-      c.indexes.some(
-        (i) =>
-          i.config.unique && onlyUserId(i.config.columns as { name: string }[]),
-      ) ||
-      c.uniqueConstraints.some((u) => onlyUserId(u.columns)) ||
-      c.primaryKeys.some((p) => onlyUserId(p.columns));
-    return {
-      name: c.name,
-      columns: c.columns,
-      fks,
-      singleton,
-      userIdNullable: !userId.notNull,
-    };
-  });
-  // Topological order on foreign keys (self-references ignored).
-  const ordered: TableModel[] = [];
-  const visit = (m: TableModel, path: Set<string>) => {
-    if (ordered.includes(m)) return;
-    if (path.has(m.name))
-      throw new Error(`foreign-key cycle through ${m.name}`);
-    path.add(m.name);
-    for (const fk of m.fks) {
-      const parent = models.find((p) => p.name === fk.table);
-      if (parent && parent !== m) visit(parent, path);
-    }
-    path.delete(m.name);
-    ordered.push(m);
-  };
-  for (const m of models) visit(m, new Set());
-  return ordered;
-}
-
-const models = userTableModels();
+/** Every Drizzle table with user_id: the set the database must hold with all migrations. */
+const schemaModels = userTableModels();
+/**
+ * The tables this run checks. With all migrations: every schema table (the first test
+ * asserts the database holds exactly that set, so nothing is skipped silently). In evidence
+ * mode: only the schema tables that exist after the selected migrations, each limited to
+ * the columns that exist then.
+ */
+let models: TableModel[] = schemaModels;
+/** user_id tables in the database, and every table's columns, read after migrating. */
+let dbUserTables: string[] = [];
+const dbColumns = new Map<string, Set<string>>();
 const modelOf = (name: string) => models.find((m) => m.name === name);
-const q = (ident: string) => `"${ident.replaceAll('"', '""')}"`; // identifiers come from the schema
-
-/** Small seeded PRNG so a fast-check seed reproduces every generated value. */
-function prng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-interface Owner {
-  user: FixtureUser;
-  id: string;
-  rows: Map<string, Row[]>;
-}
 
 let t: TestPg;
 let db: Db;
 let migrationsDir: string | undefined;
 const wrapper = new LocalKeyWrapper(newDataKey());
+const evidenceMode = Boolean(process.env.INKWISE_ISOLATION_MIGRATIONS);
 
 beforeAll(async () => {
   const upTo = process.env.INKWISE_ISOLATION_MIGRATIONS;
   migrationsDir = upTo ? migrationsUpTo(Number(upTo)) : undefined;
   t = await testPg(migrationsDir ? { migrationsFolder: migrationsDir } : {});
+  const { rows } = await t.query<{ table_name: string; column_name: string }>(
+    `select table_name, column_name from information_schema.columns
+     where table_schema = 'public'`,
+  );
+  for (const r of rows)
+    dbColumns.set(
+      r.table_name,
+      (dbColumns.get(r.table_name) ?? new Set()).add(r.column_name),
+    );
+  dbUserTables = [...dbColumns]
+    .filter(([, cols]) => cols.has("user_id"))
+    .map(([name]) => name)
+    .sort();
+  if (evidenceMode) {
+    // Only what exists after the selected migrations; parents-first order is kept.
+    models = schemaModels
+      .filter((m) => dbColumns.has(m.name))
+      .map((m) => {
+        const cols = dbColumns.get(m.name)!;
+        return {
+          ...m,
+          columns: m.columns.filter((c) => cols.has(c.name)),
+          fks: m.fks.filter(
+            (f) => cols.has(f.column) && dbColumns.has(f.table),
+          ),
+        };
+      });
+  }
   if (upTo) {
     await t.exec(`DO $$ BEGIN
       IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'inkwise_app') THEN
@@ -148,159 +100,13 @@ afterAll(async () => {
   if (migrationsDir) rmSync(migrationsDir, { recursive: true, force: true });
 });
 
-let intSeq = 0;
-/** A value for one column, by its Drizzle column type. A new type must be added here on purpose. */
-function valueFor(
-  model: TableModel,
-  col: PgColumn,
-  row: Row,
-  owner: Owner | null,
-  rnd: () => number,
-): unknown {
-  switch (col.columnType) {
-    case "PgUUID":
-      return uuidv7();
-    case "PgText":
-      return `${col.name}-${uuidv7()}`;
-    case "PgInteger":
-    case "PgBigInt53":
-      // Distinct and >= 1, so unique keys (writer_profile.version) and checks
-      // (suggestion.occurrence >= 1, non-negative micros) never reject a generated row.
-      return ++intSeq + Math.floor(rnd() * 1000) * 1_000_000;
-    case "PgBoolean":
-      return rnd() < 0.5;
-    case "PgTimestamp":
-      return new Date(
-        Date.UTC(2026, 0, 1) + Math.floor(rnd() * 3e10),
-      ).toISOString();
-    case "PgDateString":
-      return new Date(Date.UTC(2026, 0, 1) + Math.floor(rnd() * 3e10))
-        .toISOString()
-        .slice(0, 10);
-    case "PgJsonb":
-      return JSON.stringify({ n: Math.floor(rnd() * 1000) });
-    case "PgArray":
-      if (col.getSQLType() === "text[]") return [`${col.name}-${uuidv7()}`];
-      break;
-    case "PgEnumColumn": {
-      const values = (col as PgColumn & { enumValues: string[] }).enumValues;
-      return values[Math.floor(rnd() * values.length)];
-    }
-    case "PgCustomColumn":
-      if (col.getSQLType() === "bytea") {
-        if (!col.name.endsWith("_enc") || !owner) return randomBytes(16);
-        const rowId = row.id;
-        if (typeof rowId !== "string")
-          throw new Error(`${model.name}.${col.name}: _enc column needs an id`);
-        return encrypt(owner.user.dek, `text of ${model.name}.${col.name}`, {
-          userId: owner.id,
-          table: model.name,
-          column: col.name,
-          rowId,
-        });
-      }
-      break;
-  }
-  throw new Error(
-    `isolation test: no generator for ${model.name}.${col.name} (${col.columnType} ${col.getSQLType()})`,
-  );
-}
-
-/**
- * A row for `model` owned by `owner` (null: a row with no user, where user_id is nullable).
- * Required parents the owner lacks are inserted first, as the owner of the database.
- */
-async function genRow(
-  model: TableModel,
-  owner: Owner | null,
-  rnd: () => number,
-): Promise<Row> {
-  const row: Row = {};
-  const cols = [...model.columns].sort(
-    (x, y) => Number(y.primary) - Number(x.primary),
-  );
-  for (const col of cols) {
-    if (col.name === "user_id") {
-      row.user_id = owner?.id ?? null;
-      continue;
-    }
-    const fk = model.fks.find((f) => f.column === col.name);
-    if (fk) {
-      let parents = owner?.rows.get(fk.table) ?? [];
-      if (!col.notNull && (parents.length === 0 || rnd() < 0.3)) {
-        row[col.name] = null;
-        continue;
-      }
-      if (parents.length === 0) {
-        const parent = modelOf(fk.table);
-        if (!owner || !parent)
-          throw new Error(`${model.name}.${col.name}: no parent row available`);
-        parents = [await insertRow(parent, owner, rnd)];
-      }
-      row[col.name] =
-        parents[Math.floor(rnd() * parents.length)]![fk.foreignColumn];
-      continue;
-    }
-    if (!col.primary && col.hasDefault && rnd() < 0.5) continue;
-    if (!col.notNull && rnd() < 0.3) {
-      row[col.name] = null;
-      continue;
-    }
-    row[col.name] = valueFor(model, col, row, owner, rnd);
-  }
-  return row;
-}
-
-function insertSql(model: TableModel, row: Row): [string, unknown[]] {
-  const keys = Object.keys(row);
-  return [
-    `insert into ${q(model.name)} (${keys.map(q).join(", ")}) values (${keys.map((_, i) => `$${i + 1}`).join(", ")}) returning *`,
-    keys.map((k) => row[k]),
-  ];
-}
-
-const nullRows = new Map<string, Row[]>();
-
-async function insertRow(
-  model: TableModel,
-  owner: Owner | null,
-  rnd: () => number,
-): Promise<Row> {
-  const [text, params] = insertSql(model, await genRow(model, owner, rnd));
-  const { rows } = await t.query<Row>(text, params);
-  const target = owner ? owner.rows : nullRows;
-  target.set(model.name, [...(target.get(model.name) ?? []), rows[0]!]);
-  return rows[0]!;
-}
-
-async function newOwner(): Promise<Owner> {
-  const user = await insertUser(t, wrapper, `${uuidv7()}@example.com`);
-  const rows = new Map<string, Row[]>();
-  for (const m of models) {
-    rows.set(
-      m.name,
-      (
-        await t.query<Row>(`select * from ${q(m.name)} where user_id = $1`, [
-          user.userId,
-        ])
-      ).rows,
-    );
-  }
-  return { user, id: user.userId, rows };
-}
-
-/** Every row the owner has in every user table, as the current role sees it, in a stable form. */
-async function snapshot(userId: string): Promise<Record<string, string[]>> {
-  const out: Record<string, string[]> = {};
-  for (const m of models) {
-    const { rows } = await t.query<{ j: unknown }>(
-      `select to_jsonb(x) as j from ${q(m.name)} x where user_id = $1`,
-      [userId],
-    );
-    out[m.name] = rows.map((r) => JSON.stringify(r.j)).sort();
-  }
-  return out;
-}
+// Row building (shared with the account-deletion property): testing/rows.ts.
+const factory = rowFactory(
+  () => t,
+  wrapper,
+  () => models,
+);
+const { genRow, insertRow, newOwner, snapshot, nullRows } = factory;
 
 /** Every uuid in the owner's rows: ids, foreign keys and the user id itself. */
 function uuidsOf(owner: Owner): Set<string> {
@@ -563,7 +369,108 @@ const probes: { [R in keyof UserRepo]: { [M in keyof UserRepo[R]]: Probe } } = {
       return seen;
     },
   },
+  account: {
+    summary: async (me) => {
+      const s = await db.forUser(me.id, (repo) => repo.account.summary());
+      // Positive control: exactly my rows in every user table (none of theirs), by count.
+      expect(Object.keys(s.counts).sort()).toEqual(
+        models
+          .map((m) => m.name)
+          .filter((n) => n !== "usage_event")
+          .sort(),
+      );
+      expect(s.counts).toEqual(
+        Object.fromEntries(
+          Object.keys(s.counts).map((n) => [n, rowsOf(me, n).length]),
+        ),
+      );
+      expect(s.usageEvents).toBe(rowsOf(me, "usage_event").length);
+      return [];
+    },
+    deleteEverything: async (_me, them) => {
+      // Deleting `me` would empty the rows the raw checks below rely on, so the probe
+      // deletes a third user C with rows in every user table, built as the owner.
+      const c = await asOwnerRole(async () => {
+        const owner = await newOwner();
+        const rnd = prng(factory.nextSeq());
+        for (const m of models)
+          if (!m.singleton) await insertRow(m, owner, rnd);
+        return owner;
+      });
+      const theirsBefore = await asOwnerRole(() => snapshot(them.id));
+      const result = await db.forUser(c.id, (repo) =>
+        repo.account.deleteEverything(),
+      );
+      // Positive control: every row of C was deleted, and the counts say so.
+      expect(result.deleted).toEqual(
+        Object.fromEntries(
+          models
+            .filter((m) => m.name !== "usage_event")
+            .map((m) => [m.name, rowsOf(c, m.name).length]),
+        ),
+      );
+      const cUsage = rowsOf(c, "usage_event");
+      expect(result.usageEventsUnlinked).toBe(cUsage.length);
+      await asOwnerRole(async () => {
+        for (const n of Object.values(await snapshot(c.id)))
+          expect(n, "C's rows remain after deleteEverything").toEqual([]);
+        const { rows } = await t.query<{ user_id: string | null }>(
+          `select user_id from usage_event where id = any($1::uuid[])`,
+          [cUsage.map((r) => r.id)],
+        );
+        expect(rows).toEqual(cUsage.map(() => ({ user_id: null })));
+        expect(
+          await snapshot(them.id),
+          "deleteEverything changed B's rows",
+        ).toEqual(theirsBefore);
+      });
+      nullRows.set("usage_event", [
+        ...(nullRows.get("usage_event") ?? []),
+        ...cUsage.map((r) => ({ ...r, user_id: null })),
+      ]);
+      return [];
+    },
+  },
 };
+
+/** Runs `fn` as the owner (RLS off), then switches back to inkwise_app. */
+async function asOwnerRole<T>(fn: () => Promise<T>): Promise<T> {
+  await t.exec("reset role");
+  try {
+    return await fn();
+  } finally {
+    await t.exec("set role inkwise_app");
+  }
+}
+
+/**
+ * The tables each repository reads (besides user_key, which every scope reads). The mapped
+ * type makes a new repository a compile error here until its tables are named.
+ */
+const probeTables: { [R in keyof UserRepo]: string[] } = {
+  documents: ["document"],
+  books: ["book"],
+  revisions: ["revision", "document"],
+  suggestions: ["suggestion", "revision", "document"],
+  profiles: ["writer_profile", "workspace"],
+  skillStates: ["skill_state", "workspace"],
+  usage: ["usage_event"],
+  // Account summary and deletion touch every user table.
+  account: schemaModels.map((m) => m.name),
+};
+
+/**
+ * Evidence mode only: a repository can't run when a table it reads is missing, or lacks a
+ * column the schema declares (the repository selects it). Always false with all migrations.
+ */
+function probeUnavailable(repoName: keyof UserRepo): boolean {
+  if (!evidenceMode) return false;
+  return ["user_key", ...probeTables[repoName]].some((name) => {
+    const cols = dbColumns.get(name);
+    const declared = schemaModels.find((m) => m.name === name)?.columns ?? [];
+    return !cols || declared.some((c) => !cols.has(c.name));
+  });
+}
 
 function rowsOf(owner: Owner, table: string): Row[] {
   return owner.rows.get(table) ?? [];
@@ -597,6 +504,23 @@ async function probeGet(
 }
 
 describe(PROPERTY, () => {
+  it("checks every user_id table in the database, and with all migrations every schema table", () => {
+    const checked = models.map((m) => m.name).sort();
+    // Every user_id table that exists is checked, in either mode.
+    expect(checked).toEqual(dbUserTables);
+    if (!evidenceMode) {
+      // With all migrations, the database holds exactly the schema's user tables, at full shape.
+      expect(dbUserTables).toEqual(schemaModels.map((m) => m.name).sort());
+      expect(models).toBe(schemaModels);
+      for (const m of schemaModels)
+        for (const c of m.columns)
+          expect(
+            dbColumns.get(m.name)?.has(c.name),
+            `${m.name}.${c.name} exists`,
+          ).toBe(true);
+    }
+  });
+
   it("enumerates the schema's user tables, parents first", () => {
     expect(models.length).toBeGreaterThan(0);
     for (const m of models)
@@ -642,7 +566,8 @@ describe(PROPERTY, () => {
           // 1. Every UserRepo method, under A as inkwise_app, surfaces none of B's ids.
           await t.exec("set role inkwise_app");
           try {
-            for (const [repoName, methods] of Object.entries(probes))
+            for (const [repoName, methods] of Object.entries(probes)) {
+              if (probeUnavailable(repoName as keyof UserRepo)) continue;
               for (const [method, probe] of Object.entries(
                 methods as Record<string, Probe>,
               )) {
@@ -654,6 +579,7 @@ describe(PROPERTY, () => {
                   `${repoName}.${method} returned B's ids`,
                 ).toEqual([]);
               }
+            }
           } finally {
             await t.exec("reset role");
           }

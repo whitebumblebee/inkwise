@@ -1,0 +1,52 @@
+# Novel chapters: written for immersion over a long read. Concrete detail and a steady
+# tense in the narration matter most; characters speak the way they speak.
+# Starter pack; spec 03a tunes it with the evals. Every active rule is listed on purpose.
+genre: novel_chapter
+version: 1
+rules:
+  # idea
+  one-real-idea: { strictness: gentle }
+  back-the-claim: { strictness: off }
+  end-on-the-point: { strictness: off }
+  # specificity
+  name-the-thing: { strictness: strict }
+  show-an-example: { strictness: normal }
+  commit-or-cut-the-hedge: { strictness: gentle }
+  # repetition
+  say-it-once: { strictness: normal }
+  vary-the-echo: { strictness: normal }
+  one-word-one-meaning: { strictness: normal }
+  # reader
+  write-for-the-reader: { strictness: gentle }
+  explain-the-term: { strictness: gentle }
+  ask-plainly: { strictness: off }
+  # readability
+  one-idea-per-sentence: { strictness: gentle }
+  say-who-did-it: { strictness: gentle }
+  cut-the-padding: { strictness: normal }
+  # correctness
+  than-then: { strictness: normal }
+  article-before-singular: { strictness: normal }
+  no-the-for-general: { strictness: normal }
+  verb-without-preposition: { strictness: normal }
+  since-or-for: { strictness: normal }
+  fixed-preposition: { strictness: normal }
+  state-verbs: { strictness: normal }
+  keep-the-tense: { strictness: strict }
+  finished-time-simple-past: { strictness: normal }
+  subject-verb-agreement: { strictness: normal }
+  each-and-one-of: { strictness: normal }
+  uncountable-noun: { strictness: normal }
+  fewer-or-less: { strictness: normal }
+  question-word-order: { strictness: normal }
+  question-inside-sentence: { strictness: normal }
+  one-comparison-word: { strictness: normal }
+  modal-plain-verb: { strictness: normal }
+  its-or-it-is: { strictness: normal }
+  comma-joins-sentences: { strictness: normal }
+allow:
+  - Non-standard grammar, slang and dialect inside a character's dialogue.
+  - Sentence fragments for pace and in dialogue.
+  - Repetition used for rhythm or emphasis.
+  - A change of tense that marks a flashback or a memory.
+  - Long sentences that carry one continuous moment.

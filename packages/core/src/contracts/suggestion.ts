@@ -6,7 +6,12 @@ import { Category, RuleId } from "../rubric/schema.ts";
  * specs 03-06 build against it. Locating text is by exact quote, never by offsets from
  * the model (see editor-sync steering).
  */
-export const HelpLevel = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal("mastered")]);
+export const HelpLevel = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal("mastered"),
+]);
 export type HelpLevel = z.infer<typeof HelpLevel>;
 
 export const Severity = z.enum(["low", "medium", "high"]);
@@ -43,13 +48,16 @@ export const Suggestion = ModelSuggestion.extend({
 export type Suggestion = z.infer<typeof Suggestion>;
 
 /**
- * Keeps only suggestions whose quote is an exact substring of the reviewed text and whose
- * rule exists. This is the first injection defence: the model can't point at text that
- * isn't there, or at a rule we don't have.
+ * Keeps only suggestions whose quote occurs in the reviewed text at least `occurrence`
+ * times (11.5) and whose rule is active (11.6). Pass `activeRuleIds(rubric)` from
+ * `@inkwise/core/rubric` (or a subset of it), never every id: retired ids must be dropped.
+ * An unknown field fails the strict schema and drops the candidate (11.8). This is the
+ * first injection defence: the model can't point at text that isn't there, or at a rule
+ * we don't have.
  */
 export function acceptModelSuggestions(
   target: string,
-  knownRuleIds: ReadonlySet<string>,
+  activeRuleIds: ReadonlySet<string>,
   candidates: readonly unknown[],
 ): ModelSuggestion[] {
   const out: ModelSuggestion[] = [];
@@ -57,7 +65,7 @@ export function acceptModelSuggestions(
     const parsed = ModelSuggestion.safeParse(candidate);
     if (!parsed.success) continue;
     const s = parsed.data;
-    if (!knownRuleIds.has(s.rule_id)) continue;
+    if (!activeRuleIds.has(s.rule_id)) continue;
     if (countOccurrences(target, s.quote) < s.occurrence) continue;
     out.push(s);
   }
@@ -67,6 +75,7 @@ export function acceptModelSuggestions(
 export function countOccurrences(text: string, quote: string): number {
   if (quote.length === 0) return 0;
   let count = 0;
-  for (let i = text.indexOf(quote); i !== -1; i = text.indexOf(quote, i + 1)) count++;
+  for (let i = text.indexOf(quote); i !== -1; i = text.indexOf(quote, i + 1))
+    count++;
   return count;
 }

@@ -10,6 +10,7 @@ import {
 import { cacheKey, EvalCache } from "./cache.ts";
 import { judge, scoreRun, type Metrics } from "./score.ts";
 import { Item, type EvalConfig, type ItemResult } from "./types.ts";
+import { summariseUsage } from "./usage.ts";
 
 /**
  * `pnpm eval <name> [--smoke] [--runs N]`
@@ -98,7 +99,9 @@ for (const model of config.models) {
       } catch (error) {
         // Recorded as a failed item (scored as a miss); not cached, so a rerun retries it.
         const err = error as Error & { httpStatus?: number };
-        const status = err.httpStatus ? `${err.name}(${err.httpStatus})` : err.name;
+        const status = err.httpStatus
+          ? `${err.name}(${err.httpStatus})`
+          : err.name;
         r = {
           id: item.id,
           run,
@@ -149,6 +152,22 @@ for (const model of config.models) {
     "",
   );
 }
+
+// Usage from the in-memory sink (Requirement 16.7): this run's new calls only, cache hits make none.
+const totals = summariseUsage(usage);
+report.push(
+  "## Usage (in-memory events, this run)",
+  "",
+  "| Route | Model | Calls | Failed | Tokens in | Cached | Out | Thinking | Cost | Cached share |",
+  "|---|---|---|---|---|---|---|---|---|---|",
+  ...(totals.length
+    ? totals.map(
+        (t) =>
+          `| ${t.route} | ${t.model} | ${t.calls} | ${t.failedCalls} | ${t.tokensIn} | ${t.tokensCached} | ${t.tokensOut} | ${t.tokensThinking} | $${(t.costMicros / 1e6).toFixed(4)} | ${(t.cachedShare * 100).toFixed(1)}% |`,
+      )
+    : ["| — | — | 0 | 0 | 0 | 0 | 0 | 0 | $0.0000 | — |"]),
+  "",
+);
 
 const day = new Date().toISOString().slice(0, 10);
 const out = resolve(
