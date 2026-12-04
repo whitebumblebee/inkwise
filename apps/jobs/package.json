@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@inkwise/core": "workspace:*",
-    "@sentry/node": "11.17.0"
+    "@sentry/node": "11.23.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

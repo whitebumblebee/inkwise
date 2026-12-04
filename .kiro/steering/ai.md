@@ -27,9 +27,11 @@ Check the Google Gen AI SDK (`@google/genai`) docs through Context7 before calli
 - **Structured output:** `responseMimeType: "application/json"` + `responseJsonSchema` from
   the route's Zod schema. Validate every response with Zod; one retry on invalid output,
   then drop and record `status=invalid_output`.
-- **Timeouts and retries:** per-route timeout (grammar 1.5 s budget end to end); retry 429
-  and 5xx with jittered backoff only while time remains. Provider down → the caller shows
-  "Suggestions will retry", never an error page.
+- **Timeouts and retries:** per-route timeout (Gemini API rejects `httpOptions.timeout`
+  below `10_000` ms with HTTP 400 `INVALID_ARGUMENT: Minimum allowed deadline is 10s`;
+  `GeminiProvider` clamps the server deadline to `>= 10_000` ms and enforces shorter
+  deadlines via `AbortSignal.timeout`); retry 429 and 5xx with jittered backoff only while
+  time remains. Provider down → the caller shows "Suggestions will retry", never an error page.
 - **Safety blocks** (fiction has violence): use the most permissive safety settings the API
   allows; a blocked response becomes `status=blocked` and "Inkwise can't review this
   passage". It is not an error.

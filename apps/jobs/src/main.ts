@@ -9,9 +9,12 @@ import { SENTRY_DATA_COLLECTION, scrubEvent } from "@inkwise/core/observability"
  * and a registry of handlers. Spec 01 adds job_run idempotency; specs 04/05 add the jobs.
  */
 if (process.env.SENTRY_DSN) {
+  const environment = process.env.INKWISE_ENV ?? "local";
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
-    environment: process.env.INKWISE_ENV ?? "local",
+    environment,
+    ...(process.env.SENTRY_RELEASE ? { release: process.env.SENTRY_RELEASE } : {}),
+    tracesSampleRate: environment === "local" ? 1.0 : 0.1,
     dataCollection: SENTRY_DATA_COLLECTION,
     beforeSend: (e) => scrubEvent(e),
     beforeBreadcrumb: () => null,

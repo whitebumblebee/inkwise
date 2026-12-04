@@ -7,7 +7,10 @@ if (dsn) {
   Sentry.init({
     dsn,
     environment: process.env.NEXT_PUBLIC_INKWISE_ENV ?? "local",
-    tracesSampleRate: 0.1,
+    ...(process.env.NEXT_PUBLIC_SENTRY_RELEASE
+      ? { release: process.env.NEXT_PUBLIC_SENTRY_RELEASE }
+      : {}),
+    tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
     dataCollection: SENTRY_DATA_COLLECTION,
     beforeSend: (event) => scrubEvent(event),
     beforeBreadcrumb: () => null,

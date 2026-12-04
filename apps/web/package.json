@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@inkwise/core": "workspace:*",
-    "@sentry/nextjs": "11.17.0",
+    "@sentry/nextjs": "11.23.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

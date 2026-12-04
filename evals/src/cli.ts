@@ -97,13 +97,15 @@ for (const model of config.models) {
         cache.set(key, r);
       } catch (error) {
         // Recorded as a failed item (scored as a miss); not cached, so a rerun retries it.
+        const err = error as Error & { httpStatus?: number };
+        const status = err.httpStatus ? `${err.name}(${err.httpStatus})` : err.name;
         r = {
           id: item.id,
           run,
           model,
           flagged: [],
           quotes: [],
-          status: (error as Error).name,
+          status,
           costMicros: 0,
           latencyMs: Date.now() - started,
           cached: false,

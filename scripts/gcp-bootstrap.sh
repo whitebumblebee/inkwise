@@ -81,6 +81,11 @@ grant sync-jwt-secret web; grant sync-jwt-secret sync
 for s in web sync jobs migrate; do grant database-url "$s"; grant sentry-dsn "$s"; done
 for s in web jobs; do grant gemini-api-key "$s"; done
 for n in auth-secret resend-api-key google-oauth-id google-oauth-secret; do grant "$n" web; done
+# Shared build-time Sentry auth token for uploading Next.js source maps in Cloud Build.
+gc secrets describe sentry-auth-token >/dev/null 2>&1 ||
+  gc secrets create sentry-auth-token --replication-policy user-managed --locations "$R" >/dev/null
+gc secrets add-iam-policy-binding sentry-auth-token \
+  --member "serviceAccount:$BUILD_SA" --role roles/secretmanager.secretAccessor >/dev/null
 
 echo
 echo "Done. Secrets still empty (add with: printf %s 'VALUE' | CLOUDSDK_CONFIG=\$HOME/.config/gcloud-inkwise gcloud secrets versions add $ENV-<name> --data-file=-):"

@@ -16,11 +16,16 @@ sa() { echo "inkwise-$1-$ENV@$P.iam.gserviceaccount.com"; }
 has_secret() { [ -n "$(gc secrets versions list "$ENV-$1" --filter state=enabled --format 'value(name)' --limit 1 2>/dev/null)" ]; }
 
 echo "== Build ($TAG)"
-gc builds submit --region "$R" --config cloudbuild.yaml --substitutions "_TAG=$TAG,_REGION=$R" \
+sentry_dsn_public=""
+if has_secret sentry-dsn; then
+  sentry_dsn_public="$(gc secrets versions access latest --secret="$ENV-sentry-dsn" 2>/dev/null || true)"
+fi
+gc builds submit --region "$R" --config cloudbuild.yaml \
+  --substitutions "_TAG=$TAG,_REGION=$R,_ENV=$ENV,_NEXT_PUBLIC_SENTRY_DSN=$sentry_dsn_public" \
   --service-account "projects/$P/serviceAccounts/inkwise-build@$P.iam.gserviceaccount.com" \
   --gcs-source-staging-dir "gs://${P}_cloudbuild/source" .
 
-common_env="INKWISE_ENV=$ENV"
+common_env="INKWISE_ENV=$ENV,SENTRY_RELEASE=$TAG"
 web_secrets=""
 sync_secrets="SYNC_JWT_SECRET=$ENV-sync-jwt-secret:latest"
 jobs_secrets=""

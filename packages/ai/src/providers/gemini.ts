@@ -29,6 +29,14 @@ export class GeminiProvider implements ModelProvider {
 
   async generate(req: ProviderRequest): Promise<ProviderResult> {
     let response;
+    // Gemini API rejects server deadlines below 10s with HTTP 400 INVALID_ARGUMENT.
+    // Clamp the server deadline to >= 10_000 ms and enforce any shorter caller timeout locally.
+    const serverTimeoutMs = Math.max(req.timeoutMs, 10_000);
+    const localAbort = req.timeoutMs < 10_000 ? AbortSignal.timeout(req.timeoutMs) : undefined;
+    const abortSignal =
+      req.signal && localAbort
+        ? AbortSignal.any([req.signal, localAbort])
+        : (req.signal ?? localAbort);
     try {
       response = await this.client.models.generateContent({
         model: req.model,
@@ -41,8 +49,8 @@ export class GeminiProvider implements ModelProvider {
           thinkingConfig: { thinkingLevel: THINKING[req.thinking] },
           maxOutputTokens: req.maxOutputTokens,
           safetySettings: SAFETY,
-          httpOptions: { timeout: req.timeoutMs },
-          ...(req.signal ? { abortSignal: req.signal } : {}),
+          httpOptions: { timeout: serverTimeoutMs },
+          ...(abortSignal ? { abortSignal } : {}),
         },
       });
     } catch (error) {
